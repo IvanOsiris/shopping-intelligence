@@ -1,5 +1,7 @@
-"""Suite QA automatizada para Operacion Shopping Intelligence 2.0 (ejecutada en GitHub Actions)."""
+"""Suite QA automatizada para Operacion OSIRIS Shopping Intelligence 3.0 (14 pruebas en GitHub Actions)."""
 from decimal import Decimal
+import json
+from pathlib import Path
 import pytest
 
 from engine.monitor_cloud import (
@@ -14,6 +16,7 @@ from engine.monitor_cloud import (
     compute_verified_and_vendor_discounts,
     curate_and_enrich_catalog,
     extract_product_identifiers,
+    normalize_ean,
     normalize_image_url,
     parse_decimal_price,
     parse_rss_feed,
@@ -21,11 +24,13 @@ from engine.monitor_cloud import (
     parse_vtex_public,
     redact_secrets,
     score_deal,
+    validate_gs1_gtin,
     validate_public_url,
 )
 
 HTTPS = "https" + "://"
 HTTP = "http" + "://"
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_anti_fake_strikethrough_and_verified_median() -> None:
@@ -90,10 +95,57 @@ def test_ssrf_xxe_and_secret_redaction() -> None:
         parse_rss_feed(bad_xml, HTTPS + "keychron.mx", "MXN")
 
 
-def test_shopify_and_vtex_parsers_extract_identifiers() -> None:
+def test_gs1_gtin_modulo10_check_digit_validation() -> None:
+    # GTIN-12 / UPC-A real de LEGO 42208: 673419405539 y EAN-13 real Mattel GHR48: 0887961795820
+    assert validate_gs1_gtin("673419405539") is True
+    assert validate_gs1_gtin("0887961795820") is True
+    assert normalize_ean("673419405539") == "673419405539"
+    # Digito verificador alterado o secuencia repetida falsa deben rechazarse
+    assert validate_gs1_gtin("673419405538") is False
+    assert validate_gs1_gtin("0000000000000") is False
+    assert validate_gs1_gtin("1111111111116") is False
+    assert normalize_ean("673419405538") == ""
+
+
+def test_accessory_exclusion_guard_on_model_identity() -> None:
+    # Producto principal genera llave model:keychron:K2PRO
+    main_id = build_exact_match_identity("Keychron", "K2PRO", "", "Teclado Mecanico Inalambrico Keychron K2PRO")
+    assert main_id == "model:keychron:K2PRO"
+    # Una funda o correa de repuesto que menciona el mismo modelo NO debe fusionarse como si fuera el producto principal
+    acc_id = build_exact_match_identity("Keychron", "K2PRO", "", "Funda protectora de viaje para Keychron K2PRO")
+    assert acc_id == ""
+    rep_id = build_exact_match_identity("Karcher", "WD3P", "", "Filtro de repuesto lavable para aspiradora Karcher WD3P")
+    assert rep_id == ""
+
+
+def test_lego_set_5digit_extraction_and_identity() -> None:
+    for title, expected in [
+        ("LEGO Technic Aston Martin Valkyrie 42208", "42208"),
+        ("LEGO Speed Champions Auto de Carreras Rayo McQueen 77255", "77255"),
+        ("LEGO Classic Caja Mediana de Bricks Creativos 10696", "10696"),
+    ]:
+        _, _, model = extract_product_identifiers(title, "LEGO", "", "")
+        assert model == expected
+        assert build_exact_match_identity("LEGO", model, "", title) == f"lego:{expected}"
+
+
+def test_dual_resolution_gallery_extraction_shopify_and_vtex() -> None:
+    thumb = normalize_image_url("//cdn.shopify.com/s/files/1/prod_main.jpg", "", width=360)
+    hd = normalize_image_url("//cdn.shopify.com/s/files/1/prod_main.jpg", "", width=720)
+    assert "width=360" in thumb
+    assert "width=720" in hd
+
+    vtex_thumb = normalize_image_url(HTTPS + "chedrauimx.vtexassets.com/arquivos/ids/998877/item.jpg", "", width=360)
+    vtex_hd = normalize_image_url(HTTPS + "chedrauimx.vtexassets.com/arquivos/ids/998877/item.jpg", "", width=720)
+    assert "width=360" in vtex_thumb
+    assert "width=720" in vtex_hd
+
+
+def test_shopify_and_vtex_parsers_extract_identifiers_and_gallery() -> None:
     shopify_sample = (
         b'{"products":[{"id":101,"title":"Hot Wheels Megarremolque GHR48 - Edad 3+","handle":"hw-ghr48",'
-        b'"vendor":"Mattel","product_type":"Vehiculos","images":[{"src":"//cdn.shopify.com/s/files/1/hw.jpg"}],'
+        b'"vendor":"Mattel","product_type":"Vehiculos",'
+        b'"images":[{"src":"//cdn.shopify.com/s/files/1/hw1.jpg"},{"src":"//cdn.shopify.com/s/files/1/hw2.jpg"}],'
         b'"variants":[{"id":1,"title":"Default","price":"486.75","compare_at_price":"649.00",'
         b'"available":true,"sku":"GHR48","barcode":"0887961795820"}]}]}'
     )
@@ -101,13 +153,17 @@ def test_shopify_and_vtex_parsers_extract_identifiers() -> None:
     assert len(s_items) == 1
     assert s_items[0].ean == "0887961795820"
     assert s_items[0].model == "GHR48"
+    assert "width=360" in s_items[0].image_url
+    assert len(s_items[0].gallery) == 2
+    assert all("width=720" in g for g in s_items[0].gallery)
 
     vtex_sample = (
         b'[{"productId":"9001","productName":"Hot Wheels City Megarremolque Mattel GHR48",'
         b'"brand":"Mattel","productReference":"GHR48","linkText":"hot-wheels-megarremolque",'
         b'"categories":["/Juguetes/Vehiculos/"],'
         b'"items":[{"itemId":"1","name":"Default","ean":"0887961795820",'
-        b'"images":[{"imageUrl":"' + (HTTPS + "elektra.vtexassets.com/arquivos/ids/111/hw.jpg").encode() + b'"}],'
+        b'"images":[{"imageUrl":"' + (HTTPS + "elektra.vtexassets.com/arquivos/ids/111/hw1.jpg").encode() + b'"},'
+        b'{"imageUrl":"' + (HTTPS + "elektra.vtexassets.com/arquivos/ids/112/hw2.jpg").encode() + b'"}],'
         b'"sellers":[{"sellerName":"Juguetron","commertialOffer":{"Price":549.0,"ListPrice":649.0,"AvailableQuantity":8}}]}]}]'
     )
     v_items = parse_vtex_public(vtex_sample, HTTPS + "www.juguetron.mx", "MXN")
@@ -116,10 +172,10 @@ def test_shopify_and_vtex_parsers_extract_identifiers() -> None:
     assert v_items[0].model == "GHR48"
     assert v_items[0].seller == "Juguetron"
     assert parse_decimal_price(v_items[0].price) == Decimal("549.00")
+    assert len(v_items[0].gallery) == 2
 
 
 def test_multistore_exact_comparison_vs_similar_alternatives() -> None:
-    # Dos comercios con el mismo producto exacto (mismo EAN/Modelo GHR48) + un tercer producto similar pero distinto modelo (GVG37)
     candidates = [
         {
             "key": "juguetibici:101",
@@ -135,7 +191,8 @@ def test_multistore_exact_comparison_vs_similar_alternatives() -> None:
             "category": "Entretenimiento",
             "subcategory": "Carritos",
             "reyes": {"cat": "Carritos", "age": "3-5", "age_label": "3–5 años", "age_verified": True},
-            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/a.jpg"),
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/a.jpg", "", 360),
+            "gallery": [normalize_image_url("//cdn.shopify.com/s/files/1/a.jpg", "", 720)],
             "current_price": 486.75,
             "listed_compare_at_price": 649.0,
             "effective_discount_pct": 25.0,
@@ -164,7 +221,8 @@ def test_multistore_exact_comparison_vs_similar_alternatives() -> None:
             "category": "Entretenimiento",
             "subcategory": "Carritos",
             "reyes": {"cat": "Carritos", "age": "3-5", "age_label": "3–5 años", "age_verified": True},
-            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/b.jpg"),
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/b.jpg", "", 360),
+            "gallery": [normalize_image_url("//cdn.shopify.com/s/files/1/b.jpg", "", 720)],
             "current_price": 529.00,
             "listed_compare_at_price": 649.0,
             "effective_discount_pct": 18.5,
@@ -189,11 +247,12 @@ def test_multistore_exact_comparison_vs_similar_alternatives() -> None:
             "brand": "Mattel",
             "model": "GVG36",
             "sku": "GVG36",
-            "ean": "0887961999990",
+            "ean": "0887961812138",
             "category": "Entretenimiento",
             "subcategory": "Carritos",
             "reyes": {"cat": "Carritos", "age": "3-5", "age_label": "3–5 años", "age_verified": True},
-            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/c.jpg"),
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/c.jpg", "", 360),
+            "gallery": [normalize_image_url("//cdn.shopify.com/s/files/1/c.jpg", "", 720)],
             "current_price": 549.00,
             "listed_compare_at_price": 699.0,
             "effective_discount_pct": 21.5,
@@ -215,7 +274,6 @@ def test_multistore_exact_comparison_vs_similar_alternatives() -> None:
         {"max_catalog_products": 100, "min_price_mxn": 100.0, "min_reyes_price_mxn": 65.0, "max_price_mxn": 2000.0},
         pinned_ids=set(),
     )
-    # GHR48 se fusiona en 1 registro con 2 ofertas; GVG36 queda separado como alternativa similar
     assert len(curated) == 2
     assert stats["multistore_matched_products"] == 1
 
@@ -226,15 +284,87 @@ def test_multistore_exact_comparison_vs_similar_alternatives() -> None:
     assert cmp_m["highest_price"] == 529.00
     assert cmp_m["abs_diff"] == 42.25
     assert cmp_m["best_offer_store"] == "Juguetibici México"
-    # Considerando envío ($486.75+$119=$605.75 vs $529+$0=$529), Juguetron gana en precio final!
     assert cmp_m["best_final_price"] == 529.00
     assert cmp_m["best_final_store"] == "Juguetron México"
     assert cmp_m["verified_best_price"] is True
-    # GVG36 aparece como alternativa similar, nunca mezclado en offers[]
+    assert len(ghr.get("gallery", [])) >= 2
     assert any(a["model"] == "GVG36" for a in ghr["similar_alternatives"])
 
 
+def test_multistore_outlier_price_guard_prevents_false_merge() -> None:
+    # Si un item suelto vale $150 y otro con SKU colisionado vale $1,800 (> 3.2x), no deben fusionarse
+    candidates = [
+        {
+            "key": "st1:1",
+            "external_id": "1",
+            "store_slug": "store-a",
+            "store_name": "Tienda A",
+            "seller": "Tienda A",
+            "name": "Juego de Puntas Bosch X320",
+            "brand": "Bosch",
+            "model": "X320",
+            "sku": "X320",
+            "ean": "",
+            "category": "Herramientas",
+            "subcategory": "Accesorios",
+            "reyes": None,
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/x.jpg", "", 360),
+            "current_price": 150.0,
+            "listed_compare_at_price": 220.0,
+            "effective_discount_pct": 31.8,
+            "savings_mxn": 70.0,
+            "shipping_cost": 0.0,
+            "shipping_note": "Gratis",
+            "total_price": 150.0,
+            "deal_score": 70,
+            "priority": "HIGH",
+            "currency": "MXN",
+            "product_url": HTTPS + "a.example.mx/p/1",
+            "availability": "in_stock",
+            "last_checked_at": "2026-12-30T20:00:00Z",
+        },
+        {
+            "key": "st2:2",
+            "external_id": "2",
+            "store_slug": "store-b",
+            "store_name": "Tienda B",
+            "seller": "Tienda B",
+            "name": "Taladro Rotomartillo Industrial Bosch X320 Kit Completo",
+            "brand": "Bosch",
+            "model": "X320",
+            "sku": "X320",
+            "ean": "",
+            "category": "Herramientas",
+            "subcategory": "Taladros",
+            "reyes": None,
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/x.jpg", "", 360),
+            "current_price": 1800.0,
+            "listed_compare_at_price": 2400.0,
+            "effective_discount_pct": 25.0,
+            "savings_mxn": 600.0,
+            "shipping_cost": 0.0,
+            "shipping_note": "Gratis",
+            "total_price": 1800.0,
+            "deal_score": 70,
+            "priority": "HIGH",
+            "currency": "MXN",
+            "product_url": HTTPS + "b.example.mx/p/2",
+            "availability": "in_stock",
+            "last_checked_at": "2026-12-30T20:00:00Z",
+        },
+    ]
+    curated, stats = curate_and_enrich_catalog(
+        candidates,
+        {"max_catalog_products": 50, "min_price_mxn": 100.0, "max_price_mxn": 2000.0},
+        pinned_ids=set(),
+    )
+    assert len(curated) == 2
+    assert stats["multistore_matched_products"] == 0
+
+
 def test_twelve_categories_and_reyes_magos_classification() -> None:
+    assert len(OFFICIAL_CATEGORIES) == 12
+    assert len(REYES_CATEGORIES) == 14
     reyes = classify_reyes_magos(
         "LEGO Classic Caja de Bricks Creativos 10696 - Edad 4+", "LEGO", "Juguetes", "", "juguetibici-mexico"
     )
@@ -244,7 +374,6 @@ def test_twelve_categories_and_reyes_magos_classification() -> None:
     assert reyes["age"] == "3-5"
     assert reyes["age_verified"] is True
 
-    # Un alimento para perro jamas debe clasificarse en Reyes Magos
     not_toy = classify_reyes_magos("NUPEC Alimento Seco Para Perro Adulto 2 Kg", "Nupec", "Mascotas", "", "maskota-mexico")
     assert not_toy is None
 
@@ -254,3 +383,52 @@ def test_twelve_categories_and_reyes_magos_classification() -> None:
 
     ship_free, _, tot = compute_shipping_estimate(750.0, {"free_shipping_min_mxn": 699.0, "standard_shipping_mxn": 99.0})
     assert ship_free == 0.0 and tot == 750.0
+
+
+def test_all_fourteen_reyes_categories_reachable() -> None:
+    samples = [
+        ("LEGO City Camion de Bomberos 60374", "LEGO", "LEGO y bloques"),
+        ("Muñeca Barbie Fashionista Vestido Rosa", "Barbie", "Muñecas"),
+        ("Figura de Acción Marvel Spider-Man Titan Hero", "Hasbro", "Figuras de acción"),
+        ("Pista Hot Wheels Ataque de Tiburón", "Hot Wheels", "Carritos"),
+        ("Juego de Mesa Monopoly Clásico Familiar", "Hasbro", "Juegos de mesa"),
+        ("Peluche Suave Stitch 30 cm", "Miniso", "Peluches"),
+        ("Mascota Interactiva Furby con Luces y Sonidos", "Hasbro", "Juguetes interactivos"),
+        ("Dron Recargable Mini con Control Remoto para Niños", "Redlemon", "Juguetes tecnológicos"),
+        ("Juguete Didáctico Montessori Bloques de Madera", "Melissa", "Juguetes educativos"),
+        ("Set de Plastilina Play-Doh Fábrica de Helados", "Play-Doh", "Manualidades"),
+        ("Rompecabezas Ravensburger 1000 Piezas Paisaje", "Ravensburger", "Rompecabezas"),
+        ("Bicicleta Infantil R16 y Balón con Portería", "Huffy", "Juegos deportivos"),
+        ("Teclado Musical Infantil 37 Teclas con Micrófono", "Select Sound", "Instrumentos musicales"),
+        ("Libro Infantil Ilustrado Cuentos para Dormir", "Penguin", "Libros infantiles"),
+    ]
+    detected = set()
+    for title, brand, expected_cat in samples:
+        res = classify_reyes_magos(title, brand, "Juguetes", "", "juguetron-mexico")
+        assert res is not None, f"Fallo clasificacion de: {title}"
+        assert res["cat"] == expected_cat
+        detected.add(res["cat"])
+    assert len(detected) == 14
+
+
+def test_intra_store_deduplication_removes_variant_clones() -> None:
+    sig1 = build_dedup_signature("Cloe", "Cartera Billetera Ejecutiva Piel Negra")
+    sig2 = build_dedup_signature("Cloe", "Cartera Billetera Ejecutiva Piel Cafe")
+    assert sig1 == sig2
+
+
+def test_stores_config_integrity_and_schema() -> None:
+    cfg_path = REPO_ROOT / "config" / "stores.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cs = cfg["catalog_settings"]
+    assert cs["max_catalog_products"] == 1100
+    assert cs["target_reyes_quota"] == 320
+    stores = cfg["stores"]
+    assert len(stores) >= 44
+    slugs = [s["slug"] for s in stores]
+    assert len(slugs) == len(set(slugs)), "Slugs duplicados en config/stores.json"
+    assert "motorola-mexico" not in slugs, "Conector degradado motorola-mexico debe estar removido"
+    allowed_connectors = {"shopify_public", "vtex_public", "amazon_paapi5", "mercadolibre_api", "rss", "json_feed"}
+    for st in stores:
+        assert st["connector_type"] in allowed_connectors
+        assert st.get("domain")
