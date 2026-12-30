@@ -1,22 +1,19 @@
-# Shopping Intelligence v2.0 — Expansión Comercial en México
+# Shopping Intelligence 2.0 — Plataforma de Inteligencia Comercial y Comparación Multitienda en México
 
-Plataforma autónoma de inteligencia comercial y vigilancia de descuentos reales 24/7 operando en la nube con **GitHub Actions**, **GitHub Pages** y **Telegram Bot**, optimizada para dispositivos móviles y escritorio sin servidores ni bases de datos pesadas.
+Plataforma estática serverless de vigilancia comercial periódica, comparación multitienda de precios (con cálculo de envío y verificación por `EAN/UPC`, `Modelo` y `Set LEGO`) y apartado especial **`REYES MAGOS 👑 | Encuentra el regalo perfecto`**, publicada en `https://ivanosiris.github.io/shopping-intelligence/`.
 
-## Capacidades principales (v2.0)
+## Arquitectura y Módulos
 
-- **Catálogo curado de hasta 1,000 productos reales con descuento activo en México** (`$100` a `$2,000 MXN`, priorizando `$100` a `$1,500 MXN`).
-- **7 categorías comerciales prioritarias:** Tecnología accesible, Hogar y comodidad, Bienestar y cuidado personal, Automóvil, Entretenimiento y hobbies, Oficina y productividad, y Moda y accesorios.
-- **Inteligencia comercial determinista (sin simular IA inexistente):**
-  - Deduplicación automática de URLs y variantes clonadas por color o talla.
-  - Diferenciación transparente entre baja histórica verificada y precio tachado publicado por tienda.
-  - Etiquetas de recomendación (*Mejor relación calidad-precio*, *Mejor opción económica*, *Mejor opción para el hogar*, *Mejor accesorio tecnológico*, *Mejor compra práctica*).
-  - Detección automática de **alternativas económicas** dentro de la misma subcategoría y **comparador lado a lado** de hasta 3 productos.
-- **Alto rendimiento móvil:** Renderizado progresivo en lotes de 24 tarjetas en el DOM, imágenes CDN redimensionadas con `loading="lazy"` y búsqueda pre-indexada insensible a acentos (`< 5 ms`).
+- **`config/stores.json`**: Configuración de parámetros de presupuesto (`$100` a `$2,000 MXN` preferente), matriz de investigación comercial (Niveles 1, 2 y 3) y conectores activos (`vtex_public`, `shopify_public`, `mercadolibre_api`, `amazon_paapi5`, `json_feed`, `rss_feed`).
+- **`engine/monitor_cloud.py`**: Motor Python 3.11+ (stdlib pura, 0 dependencias externas) ejecutado cada 30 minutos por GitHub Actions con validación `robots.txt`, protección anti-SSRF/XXE, extracción de `EAN/SKU/Modelo/Vendedor`, agrupación multitienda exacta vs. alternativas similares y curación de hasta 1,000 productos reales.
+- **`docs/`**: Aplicación web Mobile-First (`index.html`, `css/dashboard-v2.css`, `js/app-v2.js`, `data/state.json`, `robots.txt`, `sitemap.xml`) con renderizado progresivo de 24 tarjetas en el DOM, lazy loading de imágenes optimizadas y SEO técnico (`Schema.org` JSON-LD).
+- **`tests/test_cloud_engine.py`**: Suite automatizada `pytest` ejecutada antes de cada actualización de datos en CI/CD.
 
-## Estructura del repositorio
+## Cómo mantener y ampliar el catálogo
 
-- `config/stores.json`: Parámetros de presupuesto, descuentos mínimos y conectores de tiendas oficiales en México.
-- `engine/monitor_cloud.py`: Motor serverless Python 3.11+ (stdlib pura) con consultas concurrentes, verificación `robots.txt`, protección anti-SSRF/XXE, curación y scoring `0-100`.
-- `docs/`: Interfaz web estática Mobile-First (`index.html`, `css/dashboard.css`, `js/app.js`, `data/state.json`).
-- `tests/test_cloud_engine.py`: Suite automatizada de pruebas unitarias, de curación y de seguridad ejecutada en cada ciclo CI/CD.
-- `.github/workflows/monitor.yml`: Pipeline autónomo cada 30 minutos + disparo manual desde el celular.
+1. **Agregar un comercio público Shopify o VTEX:** Edita `config/stores.json` añadiendo un objeto en `"stores"` con `"connector_type": "shopify_public"` o `"vtex_public"`, su `"domain"`, `"tier"` y opcionalmente `"free_shipping_min_mxn"` / `"standard_shipping_mxn"` cuando la tarifa de envío sea pública y verificable.
+2. **Activar conectores oficiales Nivel 1 con credenciales (sin exponer llaves en código):**
+   - **Amazon México (PA-API 5.0):** En *Settings -> Secrets and variables -> Actions*, registra `AMAZON_PAAPI_ACCESS_KEY`, `AMAZON_PAAPI_SECRET_KEY` y `AMAZON_PAAPI_PARTNER_TAG` (y pásalos como variables `env:` en `.github/workflows/monitor.yml`).
+   - **Mercado Libre México (OAuth 2.0):** Registra `MELI_ACCESS_TOKEN` o `MELI_CLIENT_ID` y `MELI_CLIENT_SECRET`.
+3. **Activar alertas Telegram:** Registra `TELEGRAM_BOT_TOKEN` y `TELEGRAM_ALLOWED_CHAT_IDS` en *Repository Secrets*.
+4. **Ejecutar pruebas locales:** `PYTHONPATH=. pytest -v` y `node --check docs/js/app-v2.js`.
