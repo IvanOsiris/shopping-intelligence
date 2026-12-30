@@ -1,0 +1,38 @@
+{
+  "alert_settings": {
+    "min_priority": "MEDIUM",
+    "dedup_window_hours": 12,
+    "max_alerts_per_run": 15
+  },
+  "product_rules": {
+    "9087673499861": {
+      "target_price": 4500.00,
+      "min_discount_pct": 10.0,
+      "priority_boost": 4
+    }
+  },
+  "stores": [
+    {
+      "slug": "keychron-mexico",
+      "name": "Keychron México",
+      "connector_type": "shopify_public",
+      "domain": "keychron.mx",
+      "feed_path": "/products.json?limit=18",
+      "currency_fallback": "MXN",
+      "reliability_score": 0.96,
+      "respect_robots_txt": true,
+      "enabled": true
+    },
+    {
+      "slug": "pimoroni-hardware",
+      "name": "Pimoroni Maker & IoT Lab",
+      "connector_type": "shopify_public",
+      "domain": "shop.pimoroni.com",
+      "feed_path": "/products.json?limit=18",
+      "currency_fallback": "GBP",
+      "reliability_score": 0.95,
+      "respect_robots_txt": true,
+      "enabled": true
+    }
+  ]
+}
