@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Intelligence — Cloud Mobile Console</title>
+  <meta name="description" content="Plataforma autonoma de vigilancia comercial, deteccion verificada de ofertas y alertas moviles.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <div>
+        <h1 class="brand-title">SHOPPING INTELLIGENCE</h1>
+        <p id="lastSyncText" class="brand-sub">Sincronizando estado en la nube...</p>
+      </div>
+    </div>
+    <div class="action-row">
+      <button type="button" id="themeBtn" class="btn btn-ghost">Tema</button>
+      <a id="runWorkflowLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Escanear Ahora
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="kpi-grid" aria-label="Resumen operativo">
+      <article class="card kpi">
+        <span class="kpi-label">Oportunidades</span>
+        <strong id="kpiDeals" class="kpi-val">0</strong>
+        <span id="kpiHighCrit" class="kpi-note">0 Alta / Critica</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label">Productos Vigilados</span>
+        <strong id="kpiProducts" class="kpi-val">0</strong>
+        <span id="kpiInStock" class="kpi-note">0 disponibles</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label">Conectores</span>
+        <strong id="kpiHealthy" class="kpi-val">0</strong>
+        <span id="kpiStoresMeta" class="kpi-note">verificados HTTP 200</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label">Alertas Telegram</span>
+        <strong id="kpiTelegram" class="kpi-val">Pendiente</strong>
+        <span id="kpiAlertsCount" class="kpi-note">Configura Secrets en 1 min</span>
+      </article>
+    </section>
+
+    <nav class="tabs" aria-label="Vistas">
+      <button type="button" class="tab active" data-target="viewDeals">Oportunidades</button>
+      <button type="button" class="tab" data-target="viewCatalog">Catalogo &amp; Graficas</button>
+      <button type="button" class="tab" data-target="viewConnectors">Conectores</button>
+      <button type="button" class="tab" data-target="viewMobileSetup">Control desde Celular</button>
+    </nav>
+
+    <section id="viewDeals" class="view-panel">
+      <div class="card">
+        <div class="toolbar">
+          <h2>Radar de Oportunidades &amp; Scoring</h2>
+          <div class="filters">
+            <select id="prioFilter" class="input" aria-label="Prioridad">
+              <option value="">Todas las prioridades</option>
+              <option value="CRITICAL">CRITICAL (85-100)</option>
+              <option value="HIGH">HIGH (65-84)</option>
+              <option value="MEDIUM">MEDIUM (40-64)</option>
+              <option value="LOW">LOW (0-39)</option>
+            </select>
+            <select id="storeFilter" class="input" aria-label="Tienda">
+              <option value="">Todas las tiendas</option>
+            </select>
+            <input type="search" id="searchDeals" class="input" placeholder="Buscar producto...">
+          </div>
+        </div>
+        <div id="dealsGrid" class="deals-grid"></div>
+      </div>
+    </section>
+
+    <section id="viewCatalog" class="view-panel" hidden>
+      <div class="split">
+        <aside class="card chart-panel">
+          <h3 id="chartHeading">Evolucion Verificada de Precio</h3>
+          <p id="chartMeta" class="muted">Toca "Ver grafica" en cualquier producto para inspeccionar su curva historica real frente al precio tachado y tu objetivo.</p>
+          <div id="svgChartBox" class="chart-box"></div>
+        </aside>
+
+        <div class="card">
+          <div class="toolbar">
+            <h2>Catalogo Normalizado</h2>
+            <input type="search" id="searchCatalog" class="input" placeholder="Filtrar catalogo...">
+          </div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th class="num">Precio Actual</th>
+                  <th class="num">Desc. Real</th>
+                  <th>Stock</th>
+                  <th>Historial</th>
+                </tr>
+              </thead>
+              <tbody id="catalogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewConnectors" class="view-panel" hidden>
+      <div class="card">
+        <div class="toolbar">
+          <h2>Salud Verificada de Conectores</h2>
+          <a id="editStoresLink1" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Editar Tiendas en GitHub
+          </a>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Tienda</th>
+                <th>Adaptador</th>
+                <th>Estado</th>
+                <th class="num">Latencia</th>
+                <th>Ultima Comprobacion</th>
+              </tr>
+            </thead>
+            <tbody id="storesBody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="mt">Registro de Ejecuciones (GitHub Actions)</h3>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Hora UTC</th>
+                <th>Tienda</th>
+                <th>Resultado</th>
+                <th class="num">HTTP / ms</th>
+                <th class="num">Items / Ofertas</th>
+              </tr>
+            </thead>
+            <tbody id="runsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewMobileSetup" class="view-panel" hidden>
+      <div class="card guide-card">
+        <h2>Como Operar Todo desde tu Celular (Sin PC)</h2>
+        <ol class="steps-list">
+          <li>
+            <strong>Recibir alertas instantaneas en tu Telegram:</strong>
+            Abre Telegram en tu celular, busca <code>@BotFather</code>, envia <code>/newbot</code> y copia el token. Luego abre <code>@userinfobot</code> para ver tu ID numerico. Toca el boton 1 abajo para guardarlos cifrados como <code>TELEGRAM_BOT_TOKEN</code> y <code>TELEGRAM_ALLOWED_CHAT_IDS</code>.
+          </li>
+          <li>
+            <strong>Agregar tiendas o fijar precios objetivo:</strong>
+            Toca el boton 2 abajo para abrir <code>config/stores.json</code> directo en GitHub movil, cambia un <code>target_price</code> o agrega un nuevo dominio y confirma el commit; el monitor correra solo al instante.
+          </li>
+          <li>
+            <strong>Instalar este panel como App en tu celular:</strong>
+            En Chrome (Android) o Safari (iPhone), abre el menu del navegador y pulsa <em>"Agregar a la pantalla principal"</em>.
+          </li>
+        </ol>
+        <div class="action-row mt">
+          <a id="secretsSetupLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            1. Configurar Secretos Telegram
+          </a>
+          <a id="editStoresLink2" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            2. Editar stores.json desde el celular
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
