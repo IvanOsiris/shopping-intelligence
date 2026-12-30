@@ -44,7 +44,7 @@ HTTPS_PREFIX = "https" + "://"
 HTTP_PREFIX = "http" + "://"
 DEFAULT_UA = os.getenv(
     "SI_USER_AGENT",
-    "ShoppingIntelligenceMonitor/2.2 (+github.com/IvanOsiris/shopping-intelligence)",
+    "ShoppingIntelligenceMonitor/3.0 (+github.com/IvanOsiris/shopping-intelligence)",
 )
 
 PRIORITY_RANK = {"LOW": 1, "MEDIUM": 2, "HIGH": 3, "CRITICAL": 4}
@@ -110,7 +110,7 @@ _COLOR_SIZE_TAIL_RE = re.compile(
 )
 
 _EAN_RE = re.compile(r"^(\d{8}|\d{12,14})$")
-_LEGO_SET_RE = re.compile(r"\b(10\d{3}|11\d{3}|21\d{3}|31\d{3}|40\d{3}|41\d{3}|42\d{3}|43\d{3}|60\d{3}|71\d{3}|75\d{3}|76\d{3}|77\d{3})\b")
+_LEGO_SET_RE = re.compile(r"\b([1-7]\d{4})\b")
 _MODEL_TOKEN_RE = re.compile(r"\b([A-Z]{2,5}-?\d{2,5}[A-Z0-9]{0,3}|[A-Z]\d{2,4}[A-Z]{1,3})\b")
 _GENERIC_SPEC_TOKENS = {
     "1080P", "720P", "2024", "2025", "2026", "2027", "IPX4", "IPX5", "IPX7", "IPX8",
@@ -222,7 +222,7 @@ def clean_text(raw: Any, max_len: int = 260) -> str:
     return " ".join(no_tags.split())[:max_len]
 
 
-def normalize_image_url(raw_img: Any, base_url: str = "") -> str:
+def normalize_image_url(raw_img: Any, base_url: str = "", width: int = 360) -> str:
     s = str(raw_img or "").strip()
     if not s:
         return ""
@@ -234,18 +234,29 @@ def normalize_image_url(raw_img: Any, base_url: str = "") -> str:
         return ""
     if ("cdn.shopify.com" in s or "/cdn/shop/" in s) and "width=" not in s:
         sep = "&" if "?" in s else "?"
-        s = f"{s}{sep}width=360"
+        s = f"{s}{sep}width={width}"
     elif "vtexassets.com/arquivos/ids/" in s and "width=" not in s:
         sep = "&" if "?" in s else "?"
-        s = f"{s}{sep}width=360&aspect=true"
+        s = f"{s}{sep}width={width}&aspect=true"
     return s[:650]
+
+
+def validate_gs1_gtin(digits: str) -> bool:
+    """Valida el digito verificador estandar GS1 Modulo-10 para GTIN-8/12/13/14."""
+    if not _EAN_RE.match(digits) or len(set(digits)) <= 2 or digits.startswith("000000"):
+        return False
+    body, check = digits[:-1], int(digits[-1])
+    total = 0
+    for idx, ch in enumerate(reversed(body)):
+        weight = 3 if idx % 2 == 0 else 1
+        total += int(ch) * weight
+    calc = (10 - (total % 10)) % 10
+    return calc == check
 
 
 def normalize_ean(raw_barcode: Any) -> str:
     digits = re.sub(r"\D+", "", str(raw_barcode or "").strip())
-    if not _EAN_RE.match(digits):
-        return ""
-    if len(set(digits)) <= 2 or digits.startswith("000000"):
+    if not validate_gs1_gtin(digits):
         return ""
     return digits
 
@@ -318,7 +329,8 @@ def build_exact_match_identity(brand: str, model: str, ean: str, title: str) -> 
     m_clean = re.sub(r"[^A-Z0-9]", "", str(model or "").upper())
     if b_canon == "lego" and re.match(r"^\d{5}$", m_clean):
         return f"lego:{m_clean}"
-    if b_canon and len(m_clean) >= 4 and any(c.isalpha() for c in m_clean) and any(c.isdigit() for c in m_clean):
+    is_acc = any(w in t_low for w in ("funda ", "case ", "mica ", "correa de repuesto", "cable de repuesto", "filtro de repuesto"))
+    if not is_acc and b_canon and len(m_clean) >= 4 and any(c.isalpha() for c in m_clean) and any(c.isdigit() for c in m_clean):
         return f"model:{b_canon}:{m_clean}"
     return ""
 
@@ -493,6 +505,7 @@ def classify_reyes_magos(
         "juguetron-mexico", "lego-juguetron-mexico", "juguetibici-mexico",
         "mattel-mexico", "logon-mexico", "jassan-juguetes-mexico",
         "gubetes-juguetes-mexico", "yellow-rabbit-mexico",
+        "taidongo-juguetes-mexico", "toyrush-mexico", "toctoctoys-mexico",
     }
 
     # Excluir articulos claramente no-regalo infantil/juguete
@@ -534,7 +547,7 @@ def classify_reyes_magos(
         toy_cat, def_age = "Juguetes tecnológicos", "9-12"
     elif any(w in blob for w in ("interactivo", "con luces y sonidos", "rie y aprende", "linkimals", "mascota interactiva", "furby", "tamagotchi")):
         toy_cat, def_age = "Juguetes interactivos", "3-5"
-    elif any(w in blob for w in ("scooter", "patin del diablo", "triciclo", "balon ", "porteria", "lanzador", "nerf", "canasta", "dardos", "juego deportivo", "patines")):
+    elif any(w in blob for w in ("bicicleta", "scooter", "patin del diablo", "triciclo", "balon ", "porteria", "lanzador", "nerf", "canasta", "dardos", "juego deportivo", "patines")):
         toy_cat, def_age = "Juegos deportivos", "6-8"
     elif any(w in blob for w in ("didactico", "educativo", "montessori", "psicomotricidad", "apilable", "sonaja", "fisher-price", "fisher price", "preescolar")):
         toy_cat, def_age = "Juguetes educativos", "0-2"
@@ -728,6 +741,7 @@ class RawItem:
     ean: str = ""
     model: str = ""
     seller: str = ""
+    gallery: List[str] = field(default_factory=list)
 
 
 @dataclass
@@ -922,11 +936,21 @@ def parse_shopify_public(body: bytes, base_url: str, currency_fallback: str) -> 
         prod_url = urljoin(base_url.rstrip("/") + "/", f"products/{handle}") if handle else base_url
 
         img_src = ""
+        gallery_hd: List[str] = []
         imgs = p.get("images")
-        if isinstance(imgs, list) and imgs and isinstance(imgs[0], dict):
-            img_src = normalize_image_url(imgs[0].get("src"), base_url)
+        if isinstance(imgs, list) and imgs:
+            for im_obj in imgs[:3]:
+                if isinstance(im_obj, dict) and im_obj.get("src"):
+                    if not img_src:
+                        img_src = normalize_image_url(im_obj.get("src"), base_url, 360)
+                    hd_u = normalize_image_url(im_obj.get("src"), base_url, 720)
+                    if hd_u and hd_u not in gallery_hd:
+                        gallery_hd.append(hd_u)
         elif isinstance(p.get("image"), dict):
-            img_src = normalize_image_url(p["image"].get("src"), base_url)
+            img_src = normalize_image_url(p["image"].get("src"), base_url, 360)
+            hd_u = normalize_image_url(p["image"].get("src"), base_url, 720)
+            if hd_u:
+                gallery_hd.append(hd_u)
 
         tags_raw = p.get("tags")
         tags_txt = " ".join(str(t) for t in tags_raw) if isinstance(tags_raw, list) else str(tags_raw or "")
@@ -955,6 +979,7 @@ def parse_shopify_public(body: bytes, base_url: str, currency_fallback: str) -> 
                 ean=ean_c,
                 model=model_c,
                 seller=vendor_clean,
+                gallery=gallery_hd[:2],
             )
         )
     return items
@@ -995,6 +1020,7 @@ def parse_vtex_public(body: bytes, base_url: str, currency_fallback: str) -> Lis
         avail_offers: List[Tuple[Decimal, Optional[Decimal], str, str, str, str]] = []
         all_prices: List[Decimal] = []
         first_img = ""
+        vtex_gallery: List[str] = []
 
         for sku_item in p.get("items") or []:
             if not isinstance(sku_item, dict):
@@ -1009,8 +1035,14 @@ def parse_vtex_public(body: bytes, base_url: str, currency_fallback: str) -> Lis
                     break
 
             imgs = sku_item.get("images") or []
-            if not first_img and isinstance(imgs, list) and imgs and isinstance(imgs[0], dict):
-                first_img = normalize_image_url(imgs[0].get("imageUrl"), base_url)
+            if isinstance(imgs, list) and imgs:
+                if not first_img and isinstance(imgs[0], dict):
+                    first_img = normalize_image_url(imgs[0].get("imageUrl"), base_url, 360)
+                for im_v in imgs[:2]:
+                    if isinstance(im_v, dict) and im_v.get("imageUrl"):
+                        hd_v = normalize_image_url(im_v.get("imageUrl"), base_url, 720)
+                        if hd_v and hd_v not in vtex_gallery:
+                            vtex_gallery.append(hd_v)
 
             for s_obj in sku_item.get("sellers") or []:
                 if not isinstance(s_obj, dict):
@@ -1088,6 +1120,7 @@ def parse_vtex_public(body: bytes, base_url: str, currency_fallback: str) -> Lis
                 ean=ean_c,
                 model=model_c,
                 seller=chosen_seller,
+                gallery=vtex_gallery[:2],
             )
         )
     return items
@@ -1584,6 +1617,15 @@ def curate_and_enrich_catalog(
         cmp_metrics = compute_multistore_metrics(offer_rows)
         primary["offers"] = offer_rows
         primary["comparison"] = cmp_metrics
+        merged_gal = []
+        for co in coherent_offers:
+            for g_url in (co.get("gallery") or []):
+                if g_url and g_url not in merged_gal:
+                    merged_gal.append(g_url)
+            if not primary.get("image_url") and co.get("image_url"):
+                primary["image_url"] = co["image_url"]
+        if merged_gal:
+            primary["gallery"] = merged_gal[:3]
 
         # Si entre tiendas hay ahorro real aunque la tienda mas barata no declare precio tachado, registrar ahorro real
         if len(offer_rows) >= 2 and cmp_metrics["pct_diff"] > float(primary.get("effective_discount_pct") or 0):
@@ -2422,7 +2464,7 @@ def run_cloud_cycle(
     alerts_list: List[Dict[str, Any]] = prev_state.get("alerts", [])
     seen_dedup = {d.get("dedup_key") for d in prev_deals if d.get("dedup_key")}
 
-    if prev_state.get("engine_version") != "2.2.0" or len(prev_products) < 500:
+    if prev_state.get("engine_version") != "3.0.0" or len(prev_products) < 500:
         force_ignore_etag = True
 
     tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
@@ -2640,6 +2682,7 @@ def run_cloud_cycle(
                 "needs": profile["needs"],
                 "reyes": reyes_meta,
                 "image_url": item.image_url,
+                "gallery": item.gallery[:2] if item.gallery else ([normalize_image_url(item.image_url, "", 720)] if item.image_url else []),
                 "current_price": float(cur_price),
                 "previous_verified_price": float(prev_verified) if prev_verified else None,
                 "listed_compare_at_price": float(cmp_price) if cmp_price else None,
@@ -2767,7 +2810,7 @@ def run_cloud_cycle(
 
     new_state = {
         "generated_at": now_iso,
-        "engine_version": "2.2.0",
+        "engine_version": "3.0.0",
         "telegram_configured": bool(tg_token and tg_chats),
         "catalog_summary": catalog_stats,
         "commercial_research_matrix": research_matrix,
@@ -2790,7 +2833,7 @@ if __name__ == "__main__":
     st = run_cloud_cycle(force_ignore_etag=force)
     cs = st.get("catalog_summary", {})
     print(
-        f"[OK] Shopping Intelligence v2.2 ({st['generated_at']}): "
+        f"[OK] Shopping Intelligence v3.0 ({st['generated_at']}): "
         f"tiendas={len(st['stores'])} escaneados={cs.get('raw_scanned', 0)} "
         f"catalogo={len(st['products'])} multitienda={cs.get('multistore_matched_products', 0)} "
         f"reyes_magos={cs.get('reyes_magos_total', 0)} desc_prom={cs.get('avg_discount_pct', 0)}%"
