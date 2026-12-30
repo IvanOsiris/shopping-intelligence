@@ -410,7 +410,7 @@
     <section id="viewConnectors" class="view-panel" hidden>
       <div class="card">
         <div class="toolbar">
-          <h2>Estado Real de Conectores Comerciales (45 Fuentes Auditadas)</h2>
+          <h2>Estado Real de Conectores Comerciales (44 Conectores Auditados)</h2>
           <a id="editStoresLink1" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             Configurar stores.json en GitHub
           </a>
