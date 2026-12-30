@@ -1,0 +1,2981 @@
+{
+  "generated_at": "2026-12-30T16:30:48Z",
+  "telegram_configured": false,
+  "stores": {
+    "keychron-mexico": {
+      "slug": "keychron-mexico",
+      "name": "Keychron México",
+      "connector_type": "shopify_public",
+      "base_url": "https://keychron.mx",
+      "feed_url": "https://keychron.mx/products.json?limit=18",
+      "enabled": true,
+      "health_status": "HEALTHY",
+      "consecutive_failures": 0,
+      "backoff_until": null,
+      "etag": "W/\"sfr:computation:v2:201643a9964f17b125c4547751d373bb35a93869171b427fb69b4b4485d8cf89\"",
+      "last_modified": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "last_success_at": "2026-12-30T16:30:48Z",
+      "last_status_code": 200,
+      "last_latency_ms": 262,
+      "last_error": null
+    },
+    "pimoroni-hardware": {
+      "slug": "pimoroni-hardware",
+      "name": "Pimoroni Maker & IoT Lab",
+      "connector_type": "shopify_public",
+      "base_url": "https://shop.pimoroni.com",
+      "feed_url": "https://shop.pimoroni.com/products.json?limit=18",
+      "enabled": true,
+      "health_status": "HEALTHY",
+      "consecutive_failures": 0,
+      "backoff_until": null,
+      "etag": "W/\"sfr:computation:v2:9c8262282494d5fe5314e886396b9ad2d46b7bdfe567482843fb0a379e02b9d7\"",
+      "last_modified": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "last_success_at": "2026-12-30T16:30:48Z",
+      "last_status_code": 200,
+      "last_latency_ms": 220,
+      "last_error": null
+    }
+  },
+  "products": {
+    "keychron-mexico:9087673499861": {
+      "key": "keychron-mexico:9087673499861",
+      "external_id": "9087673499861",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Colección de Teclados Personalizados Keychron K10 HE Inalámbrico con Interruptores Magnéticos Distribución ISO",
+      "brand": "Keychron MX",
+      "category": "teclado mecánico inalámbrico",
+      "current_price": 2787.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 3484.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-k10-he-wireless-magnetic-switch-custom-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "54530057666773",
+          "title": "Edición Especial - Versión Negra - Keycaps Perfil OSA / ISO-ES / Interruptor Magnético Neb",
+          "price": "2787.99",
+          "available": true,
+          "sku": "K10H-F1-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": 4500.0,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 2787.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:8710459850965": {
+      "key": "keychron-mexico:8710459850965",
+      "external_id": "8710459850965",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado inalámbrico personalizado Keychron Q1 HE QMK (distribución ISO española)",
+      "brand": "Keychron",
+      "category": "teclado personalizado",
+      "current_price": 5766.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-q1-he-qmk-wireless-custom-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "52952304582869",
+          "title": "Perilla completamente ensamblada (Carcasa blanca) - Teclas Cherry PBT / ES-ISO / Interrupt",
+          "price": "5766.99",
+          "available": true,
+          "sku": "Q1H-P1P-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 5766.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:15770794164437": {
+      "key": "keychron-mexico:15770794164437",
+      "external_id": "15770794164437",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado numérico inalámbrico ultradelgado Keychron B0 Max con perilla",
+      "brand": "B Max series",
+      "category": "slim keyboards",
+      "current_price": 720.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-b0-max-ultra-slim-wireless-number-pad-with-knob",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "69331582222549",
+          "title": "Gris",
+          "price": "720.99",
+          "available": true,
+          "sku": "B0M-K1"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 720.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:15670328492245": {
+      "key": "keychron-mexico:15670328492245",
+      "external_id": "15670328492245",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Cable en espiral Keychron Premium Aviator 8K",
+      "brand": "Z-Cable",
+      "category": "cables",
+      "current_price": 840.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-premium-coiled-aviator-cable-8k",
+      "availability": "in_stock",
+      "variants_total": 6,
+      "variants_available": 5,
+      "variants": [
+        {
+          "variant_id": "68945090019541",
+          "title": "Negro tornasolado / Recto",
+          "price": "960.99",
+          "available": false,
+          "sku": "Cab-58"
+        },
+        {
+          "variant_id": "68945090052309",
+          "title": "Negro tornasolado / En ángulo",
+          "price": "960.99",
+          "available": true,
+          "sku": "Cab-60"
+        },
+        {
+          "variant_id": "68945090085077",
+          "title": "Azul tornasolado / Recto",
+          "price": "960.99",
+          "available": true,
+          "sku": "Cab-59"
+        },
+        {
+          "variant_id": "68945090117845",
+          "title": "Morado / Recto",
+          "price": "840.99",
+          "available": true,
+          "sku": "Cab-54"
+        },
+        {
+          "variant_id": "68945090150613",
+          "title": "Rojo / Recto",
+          "price": "840.99",
+          "available": true,
+          "sku": "Cab-55"
+        },
+        {
+          "variant_id": "68945090183381",
+          "title": "Rojo / En ángulo",
+          "price": "840.99",
+          "available": true,
+          "sku": "Cab-57"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 840.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:15706972848341": {
+      "key": "keychron-mexico:15706972848341",
+      "external_id": "15706972848341",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Mouse inalámbrico ultraligero Keychron G6 HE",
+      "brand": "G HE Series",
+      "category": "mice",
+      "current_price": 2162.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-g6-he-ultra-light-wireless-mouse",
+      "availability": "in_stock",
+      "variants_total": 3,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "69088068305109",
+          "title": "Versión con batería intercambiable / Hielo translúcido / PixArt 3955 (sondeo de 8K)",
+          "price": "2162.99",
+          "available": true,
+          "sku": "G6-HB7"
+        },
+        {
+          "variant_id": "69088068337877",
+          "title": "Versión con batería intercambiable / Rosa translúcido / PixArt 3955 (sondeo de 8K)",
+          "price": "2162.99",
+          "available": true,
+          "sku": "G6-HB5"
+        },
+        {
+          "variant_id": "69088068370645",
+          "title": "Versión con batería intercambiable / Menta translúcida / PixArt 3955 (sondeo de 8K)",
+          "price": "2162.99",
+          "available": false,
+          "sku": "G6-HB3"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 2162.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:15690258120917": {
+      "key": "keychron-mexico:15690258120917",
+      "external_id": "15690258120917",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Reposamuñecas dividido de silicona Keychron",
+      "brand": "Z-Palm Rest",
+      "category": "z-others",
+      "current_price": 240.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-split-silicone-palm-rest",
+      "availability": "in_stock",
+      "variants_total": 2,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "69015500226773",
+          "title": "Reposamuñecas de silicona / Negro",
+          "price": "240.99",
+          "available": true,
+          "sku": "PR86"
+        },
+        {
+          "variant_id": "69017331826901",
+          "title": "Reposamuñecas de silicona / Blanco",
+          "price": "240.99",
+          "available": true,
+          "sku": "PR87"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 240.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:8257849032917": {
+      "key": "keychron-mexico:8257849032917",
+      "external_id": "8257849032917",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Set de keycaps artesanales Keychron – Piedra, Papel, Tijeras y Pulgar Arriba",
+      "brand": "Z-Artisan Keycap",
+      "category": "otros",
+      "current_price": 250.39,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 312.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/finger-guessing-game-artisan-keycap",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "45655169499349",
+          "title": "1u / Rosa y Blanco",
+          "price": "250.39",
+          "available": true,
+          "sku": "RT-7"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 250.39,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:9351978352853": {
+      "key": "keychron-mexico:9351978352853",
+      "external_id": "9351978352853",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado Mecánico Personalizado Inalámbrico Keychron Q11 Ultra 8K (Distribución ANSI de EE. UU.)",
+      "brand": "Q Ultra 8K series",
+      "category": "teclado personalizado",
+      "current_price": 5190.29,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 5766.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-q11-ultra-8k-wireless-custom-mechanical-keyboard",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "53767520059605",
+          "title": "Perilla completamente ensamblada US-ANSI / Negro / Interruptor Keychron Silk POM - Banana",
+          "price": "5190.29",
+          "available": true,
+          "sku": "Q11U-M1"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 5190.29,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:15670328721621": {
+      "key": "keychron-mexico:15670328721621",
+      "external_id": "15670328721621",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Cable Keychron Thunderbolt™ 5 certificado",
+      "brand": "Z-Accessories",
+      "category": "cables",
+      "current_price": 840.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-thunderbolt-5-certified-cable",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "68945090412757",
+          "title": "Negro / Recto",
+          "price": "840.99",
+          "available": true,
+          "sku": "Cab-62"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 840.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:9111700439253": {
+      "key": "keychron-mexico:9111700439253",
+      "external_id": "9111700439253",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado Keychron Q3 HE 8K con Cable e Interruptores Magnéticos (Distribución US ANSI)",
+      "brand": "Q HE",
+      "category": "teclado personalizado",
+      "current_price": 4974.29,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 5526.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-q3-he-8k-magnetic-switch-keyboard-us-ansi-layout",
+      "availability": "out_of_stock",
+      "variants_total": 2,
+      "variants_available": 0,
+      "variants": [
+        {
+          "variant_id": "52114667208917",
+          "title": "Perilla completamente ensamblada / Negro / Interruptor magnético Keychron Ultra-Rápido Lim",
+          "price": "4974.29",
+          "available": false,
+          "sku": "Q3HW-M1"
+        },
+        {
+          "variant_id": "52114667241685",
+          "title": "Perilla completamente ensamblada / Blanco / Interruptor magnético Keychron Ultra-Rápido Li",
+          "price": "4974.29",
+          "available": false,
+          "sku": "Q3HW-P1"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 4974.29,
+          "availability": "out_of_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:9111700504789": {
+      "key": "keychron-mexico:9111700504789",
+      "external_id": "9111700504789",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Colecciones de teclados con interruptores magnéticos Keychron Q16 HE 8K con cable",
+      "brand": "Q HE",
+      "category": "teclado personalizado",
+      "current_price": 4421.59,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 5526.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-q16-he-8k-magnetic-switch-keyboard-us-ansi-layout",
+      "availability": "in_stock",
+      "variants_total": 2,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "52114667372757",
+          "title": "Completamente ensamblado / Verde Claro / Interruptor magnético Keychron Ultra-Rápido Lime",
+          "price": "4421.59",
+          "available": true,
+          "sku": "Q16HW-L1"
+        },
+        {
+          "variant_id": "52114667339989",
+          "title": "Completamente ensamblado / Azul Marino / Interruptor magnético Keychron Ultra-Rápido Lime",
+          "price": "4421.59",
+          "available": true,
+          "sku": "Q16HW-J1"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 4421.59,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:8669731487957": {
+      "key": "keychron-mexico:8669731487957",
+      "external_id": "8669731487957",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado mecánico inalámbrico personalizable Keychron V6 Max QMK/VIA (ISO-ES)",
+      "brand": "ISO Keyboards",
+      "category": "teclados personalizados",
+      "current_price": 2307.19,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 2883.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-v6-max-qmk-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 3,
+      "variants_available": 3,
+      "variants": [
+        {
+          "variant_id": "51793226596565",
+          "title": "Keycaps de perilla PBT completamente ensamblados / ES-ISO / Gateron Júpiter Rojo",
+          "price": "2307.19",
+          "available": true,
+          "sku": "V6M-D1-ES"
+        },
+        {
+          "variant_id": "51793226629333",
+          "title": "Keycaps de perilla PBT completamente ensamblados / ES-ISO / Gateron Jupiter Marrón",
+          "price": "2307.19",
+          "available": true,
+          "sku": "V6M-D3-ES"
+        },
+        {
+          "variant_id": "51793226662101",
+          "title": "Keycaps de perilla PBT completamente ensamblados / ES-ISO / Gateron Júpiter Banana",
+          "price": "2307.19",
+          "available": true,
+          "sku": "V6M-D4-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 2307.19,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:8981697364181": {
+      "key": "keychron-mexico:8981697364181",
+      "external_id": "8981697364181",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado inalámbrico Keychron K6 HE con interruptores magnéticos (distribución ISO española)",
+      "brand": "K HE Series",
+      "category": "teclado personalizado",
+      "current_price": 2691.19,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 3363.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-k6-he-wireless-magnetic-switch-keyboardus-layout",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "54741833875669",
+          "title": "Edición especial ES-ISO / Negro / Interruptor Magnético Nebula de Doble Riel Gateron",
+          "price": "2691.19",
+          "available": true,
+          "sku": "K6H-F1-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 2691.19,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:8257850441941": {
+      "key": "keychron-mexico:8257850441941",
+      "external_id": "8257850441941",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado mecánico inalámbrico personalizable Keychron K3 Max QMK/VIA (ISO-ES)",
+      "brand": "ISO Keyboards",
+      "category": "teclados delgados",
+      "current_price": 1982.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 2643.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 25.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-k3-max-qmk-via-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "67761670226133",
+          "title": "Retroiluminación RGB (interruptores intercambiables en caliente) — teclas ABS translúcidas",
+          "price": "1982.99",
+          "available": true,
+          "sku": "K3M-H3Z-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 1982.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:8257853685973": {
+      "key": "keychron-mexico:8257853685973",
+      "external_id": "8257853685973",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado mecánico inalámbrico Keychron K10 Pro QMK/VIA (ISO-ES)",
+      "brand": "ISO Keyboards",
+      "category": "teclados personalizados",
+      "current_price": 1850.79,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 2643.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 30.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-k10-pro-qmk-via-wireless-mechanical-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 2,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "45655201775829",
+          "title": "Totalmente ensamblado (intercambiable en caliente) / Teclas ABS con retroiluminación RGB /",
+          "price": "1850.79",
+          "available": true,
+          "sku": "K10P-H1-ES"
+        },
+        {
+          "variant_id": "45655201874133",
+          "title": "Totalmente ensamblado (intercambiable en caliente) / Teclas ABS con retroiluminación RGB /",
+          "price": "1850.79",
+          "available": true,
+          "sku": "K10P-H3-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 1850.79,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:9335231742165": {
+      "key": "keychron-mexico:9335231742165",
+      "external_id": "9335231742165",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado mecánico inalámbrico personalizable Keychron Q3 Ultra 8K (ISO-ES)",
+      "brand": "Q Ultra 8K series",
+      "category": "teclado personalizado",
+      "current_price": 4974.29,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 5526.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-q3-ultra-8k-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 3,
+      "variants_available": 3,
+      "variants": [
+        {
+          "variant_id": "53692542419157",
+          "title": "Completamente ensamblado con perilla – distribución ES-ISO / Negro / Interruptor Keychron ",
+          "price": "4974.29",
+          "available": true,
+          "sku": "Q3U-M1-ES"
+        },
+        {
+          "variant_id": "53692542451925",
+          "title": "Completamente ensamblado con perilla – distribución ES-ISO / Negro / Interruptor Keychron ",
+          "price": "4974.29",
+          "available": true,
+          "sku": "Q3U-M3-ES"
+        },
+        {
+          "variant_id": "53692542484693",
+          "title": "Completamente ensamblado con perilla – distribución ES-ISO / Negro / Interruptor Keychron ",
+          "price": "4974.29",
+          "available": true,
+          "sku": "Q3U-M4-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 4974.29,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:9332776272085": {
+      "key": "keychron-mexico:9332776272085",
+      "external_id": "9332776272085",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado mecánico inalámbrico personalizable Keychron Q1 Ultra 8K (ISO-ES)",
+      "brand": "Q Ultra 8K series",
+      "category": "teclado personalizado",
+      "current_price": 4974.29,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 5526.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-q1-ultra-8k-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 2,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "53683964543189",
+          "title": "Completamente ensamblado con perilla – distribución ES-ISO / Negro / Interruptor Keychron ",
+          "price": "4974.29",
+          "available": true,
+          "sku": "Q1U-M1-ES"
+        },
+        {
+          "variant_id": "53683964575957",
+          "title": "Completamente ensamblado con perilla – distribución ES-ISO / Negro / Interruptor Keychron ",
+          "price": "4974.29",
+          "available": true,
+          "sku": "Q1U-M3-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 4974.29,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "keychron-mexico:9047688282325": {
+      "key": "keychron-mexico:9047688282325",
+      "external_id": "9047688282325",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "name": "Teclado personalizable inalámbrico con interruptores magnéticos Keychron K4 HE (ISO-ES)",
+      "brand": "K HE Series",
+      "category": "teclado mecánico inalámbrico",
+      "current_price": 2787.99,
+      "previous_verified_price": null,
+      "listed_compare_at_price": 3484.99,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "product_url": "https://keychron.mx/products/keychron-k4-he-wireless-magnetic-switch-custom-keyboard-iso-layout-collection",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "54539228938453",
+          "title": "Teclas de perfil OSA de edición especial-versión negra / ISO-ES / Interruptor Magnético Ne",
+          "price": "2787.99",
+          "available": true,
+          "sku": "K4H-F1-ES"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 2787.99,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15475653476731": {
+      "key": "pimoroni-hardware:15475653476731",
+      "external_id": "15475653476731",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "MicroSD Card Module for Yukon",
+      "brand": "Pimoroni",
+      "category": "yukon",
+      "current_price": 4.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/micro-sd-card-module-for-yukon",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56623593587067",
+          "title": "Default Title",
+          "price": "4.00",
+          "available": true,
+          "sku": "PIM809"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 4.0,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15475651707259": {
+      "key": "pimoroni-hardware:15475651707259",
+      "external_id": "15475651707259",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Potentiometer + RGB Module for Yukon",
+      "brand": "Pimoroni",
+      "category": "yukon",
+      "current_price": 6.25,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/potentiometer-rgb-module-for-yukon",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56623589097851",
+          "title": "Default Title",
+          "price": "6.25",
+          "available": true,
+          "sku": "PIM808"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 6.25,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15475562611067": {
+      "key": "pimoroni-hardware:15475562611067",
+      "external_id": "15475562611067",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Mechanical Key + RGB Module for Yukon (Pack of 3)",
+      "brand": "Pimoroni",
+      "category": "yukon",
+      "current_price": 10.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/mechanical-key-rgb-module-for-yukon",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56623034958203",
+          "title": "Default Title",
+          "price": "10.00",
+          "available": true,
+          "sku": "PIM807"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 10.0,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15475657113979": {
+      "key": "pimoroni-hardware:15475657113979",
+      "external_id": "15475657113979",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Blank class 10 microSD card - 8GB",
+      "brand": "Generic",
+      "category": "accessory",
+      "current_price": 5.5,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/blank-class-10-microsd-card-8gb",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56623603974523",
+          "title": "8GB",
+          "price": "5.50",
+          "available": true,
+          "sku": "COM2203"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 5.5,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15475167560059": {
+      "key": "pimoroni-hardware:15475167560059",
+      "external_id": "15475167560059",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Blank class 10 microSD card - 128GB",
+      "brand": "Generic",
+      "category": "accessory",
+      "current_price": 25.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/blank-class-10-microsd-card-128gb",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56621187039611",
+          "title": "128GB",
+          "price": "25.00",
+          "available": true,
+          "sku": "COM2202"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 25.0,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15469273055611": {
+      "key": "pimoroni-hardware:15469273055611",
+      "external_id": "15469273055611",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "4mm RGB LED Strip for Mighty FX",
+      "brand": "Generic",
+      "category": "component",
+      "current_price": 5.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/4mm-rgb-led-strip",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56592994664827",
+          "title": "Default Title",
+          "price": "5.00",
+          "available": true,
+          "sku": "COM0668"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 5.0,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15471110947195": {
+      "key": "pimoroni-hardware:15471110947195",
+      "external_id": "15471110947195",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "3 x AAA Battery Holder with Switch and JST-PH Connector",
+      "brand": "Generic",
+      "category": "component",
+      "current_price": 1.5,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/3-x-aaa-battery-holder-with-switch-and-jst-ph-connector",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56600459215227",
+          "title": "Default Title",
+          "price": "1.50",
+          "available": true,
+          "sku": "COM0669"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 1.5,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15468976210299": {
+      "key": "pimoroni-hardware:15468976210299",
+      "external_id": "15468976210299",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Mighty FX - Screen and Effects Controller",
+      "brand": "Pimoroni",
+      "category": "development board",
+      "current_price": 28.75,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/mighty-fx",
+      "availability": "in_stock",
+      "variants_total": 2,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "56591902671227",
+          "title": "Board only",
+          "price": "28.75",
+          "available": true,
+          "sku": "PIM800"
+        },
+        {
+          "variant_id": "56591902703995",
+          "title": "Starter Kit",
+          "price": "61.25",
+          "available": true,
+          "sku": "PIM801"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 28.75,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15468915294587": {
+      "key": "pimoroni-hardware:15468915294587",
+      "external_id": "15468915294587",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "SP/CE Display",
+      "brand": "Pimoroni",
+      "category": "display",
+      "current_price": 15.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/spce-display",
+      "availability": "in_stock",
+      "variants_total": 2,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "56599056548219",
+          "title": "1.54\"",
+          "price": "15.00",
+          "available": true,
+          "sku": "PIM802"
+        },
+        {
+          "variant_id": "56599056580987",
+          "title": "2.8\"",
+          "price": "15.75",
+          "available": true,
+          "sku": "PIM803"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 15.0,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15468915753339": {
+      "key": "pimoroni-hardware:15468915753339",
+      "external_id": "15468915753339",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "SP/CE Screen Hub",
+      "brand": "Pimoroni",
+      "category": "breakout",
+      "current_price": 4.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/spce-screen-hub",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56591638561147",
+          "title": "Default Title",
+          "price": "4.00",
+          "available": true,
+          "sku": "PIM804"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 4.0,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15468914180475": {
+      "key": "pimoroni-hardware:15468914180475",
+      "external_id": "15468914180475",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Qw/ST Hub (pack of 2)",
+      "brand": "Pimoroni",
+      "category": "breakout",
+      "current_price": 4.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/qwst-hub",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56591595766139",
+          "title": "Default Title",
+          "price": "4.00",
+          "available": true,
+          "sku": "PIM799"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 4.0,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15466762273147": {
+      "key": "pimoroni-hardware:15466762273147",
+      "external_id": "15466762273147",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Picograb - Battery Powered Vacuum Pick-Up Tool",
+      "brand": "Atelei Engineering",
+      "category": "tool",
+      "current_price": 37.5,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/picograb-battery-powered-vacuum-pick-up-tool",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56585551053179",
+          "title": "Default Title",
+          "price": "37.50",
+          "available": true,
+          "sku": "PICO-V1"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 37.5,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15463495074171": {
+      "key": "pimoroni-hardware:15463495074171",
+      "external_id": "15463495074171",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Art Matrix - Framed RGB LED Smart Matrix",
+      "brand": "Pimoroni",
+      "category": "kit",
+      "current_price": 132.5,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/artmatrix",
+      "availability": "out_of_stock",
+      "variants_total": 3,
+      "variants_available": 0,
+      "variants": [
+        {
+          "variant_id": "56571766014331",
+          "title": "UK Plug",
+          "price": "132.50",
+          "available": false,
+          "sku": "PIM795"
+        },
+        {
+          "variant_id": "56571766047099",
+          "title": "US Plug",
+          "price": "132.50",
+          "available": false,
+          "sku": "PIM796"
+        },
+        {
+          "variant_id": "56571766079867",
+          "title": "EU Plug",
+          "price": "132.50",
+          "available": false,
+          "sku": "PIM797"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 132.5,
+          "availability": "out_of_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15464845345147": {
+      "key": "pimoroni-hardware:15464845345147",
+      "external_id": "15464845345147",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Smart 6 Port USB Hub",
+      "brand": "Unexpected Maker",
+      "category": "accessory",
+      "current_price": 35.0,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/smart-6-port-usb-hub",
+      "availability": "out_of_stock",
+      "variants_total": 2,
+      "variants_available": 0,
+      "variants": [
+        {
+          "variant_id": "56585595060603",
+          "title": "Board Only",
+          "price": "35.00",
+          "available": false,
+          "sku": "USB6P-01"
+        },
+        {
+          "variant_id": "56585595093371",
+          "title": "With Case",
+          "price": "47.50",
+          "available": false,
+          "sku": "USB6P-01-WITH-CASE"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 35.0,
+          "availability": "out_of_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15466674159995": {
+      "key": "pimoroni-hardware:15466674159995",
+      "external_id": "15466674159995",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "USB-C to USB-C Cable",
+      "brand": "Generic",
+      "category": "cable",
+      "current_price": 3.25,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/usb-c-to-usb-c-cable-1m-black",
+      "availability": "in_stock",
+      "variants_total": 2,
+      "variants_available": 2,
+      "variants": [
+        {
+          "variant_id": "56585321185659",
+          "title": "1m",
+          "price": "3.25",
+          "available": true,
+          "sku": "MCC-013042"
+        },
+        {
+          "variant_id": "56585321218427",
+          "title": "2m",
+          "price": "4.00",
+          "available": true,
+          "sku": "MCC-013045"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 3.25,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15460288627067": {
+      "key": "pimoroni-hardware:15460288627067",
+      "external_id": "15460288627067",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "Home Assistant Connect AUX-2",
+      "brand": "Home Assistant",
+      "category": "home automation",
+      "current_price": 51.5,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/home-assistant-connect-aux-2",
+      "availability": "in_stock",
+      "variants_total": 1,
+      "variants_available": 1,
+      "variants": [
+        {
+          "variant_id": "56559205646715",
+          "title": "Default Title",
+          "price": "51.50",
+          "available": true,
+          "sku": "NC-AUX-9758"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 51.5,
+          "availability": "in_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15464587624827": {
+      "key": "pimoroni-hardware:15464587624827",
+      "external_id": "15464587624827",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "UNA Watch",
+      "brand": "UNA",
+      "category": "wearable",
+      "current_price": 149.17,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/una-hackable-repairable-gps-smartwatch",
+      "availability": "out_of_stock",
+      "variants_total": 3,
+      "variants_available": 0,
+      "variants": [
+        {
+          "variant_id": "56575344574843",
+          "title": "Charcoal",
+          "price": "149.17",
+          "available": false,
+          "sku": "UNA-WCH01-CH"
+        },
+        {
+          "variant_id": "56575344607611",
+          "title": "White",
+          "price": "149.17",
+          "available": false,
+          "sku": "UNA-WCH01-WH"
+        },
+        {
+          "variant_id": "56575344640379",
+          "title": "Teal",
+          "price": "149.17",
+          "available": false,
+          "sku": "UNA-WCH01-TL"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 149.17,
+          "availability": "out_of_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    },
+    "pimoroni-hardware:15183477899643": {
+      "key": "pimoroni-hardware:15183477899643",
+      "external_id": "15183477899643",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "name": "TinyC6[D] - ESP32-C6 Dev Board with Dual Antenna",
+      "brand": "Unexpected Maker",
+      "category": "development board",
+      "current_price": 13.5,
+      "previous_verified_price": null,
+      "listed_compare_at_price": null,
+      "verified_discount_pct": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "product_url": "https://shop.pimoroni.com/products/tinyc6-esp32-c6",
+      "availability": "out_of_stock",
+      "variants_total": 1,
+      "variants_available": 0,
+      "variants": [
+        {
+          "variant_id": "55640963645819",
+          "title": "Default Title",
+          "price": "13.50",
+          "available": false,
+          "sku": "TC6D-01"
+        }
+      ],
+      "coupon_code": null,
+      "target_price": null,
+      "last_checked_at": "2026-12-30T16:30:48Z",
+      "history": [
+        {
+          "price": 13.5,
+          "availability": "out_of_stock",
+          "recorded_at": "2026-12-30T16:30:48Z"
+        }
+      ]
+    }
+  },
+  "deals": [
+    {
+      "dedup_key": "fc96b77e8d86f7817d213a530837f52d",
+      "product_key": "keychron-mexico:9087673499861",
+      "product_name": "Colección de Teclados Personalizados Keychron K10 HE Inalámbrico con Interruptores Magnéticos Distribución ISO",
+      "product_url": "https://keychron.mx/products/keychron-k10-he-wireless-magnetic-switch-custom-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado mecánico inalámbrico",
+      "event_type": "TARGET_RULE_HIT",
+      "priority": "MEDIUM",
+      "score": 40,
+      "current_price": 2787.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 3484.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (2787.99 MXN; tienda declara antes 3484.99); Precio objetivo alcanzado (2787.99 <= 4500.00 MXN)",
+      "score_breakdown": {
+        "discount_points": 4,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 10,
+        "total_score": 40,
+        "priority": "MEDIUM",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+4 pts (topado): Tienda muestra -20.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+10 pts relevancia: Cumple tu precio objetivo (4500.00)."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "28146a307e2253257b062893002280dc",
+      "product_key": "keychron-mexico:8257853685973",
+      "product_name": "Teclado mecánico inalámbrico Keychron K10 Pro QMK/VIA (ISO-ES)",
+      "product_url": "https://keychron.mx/products/keychron-k10-pro-qmk-via-wireless-mechanical-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclados personalizados",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 35,
+      "current_price": 1850.79,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 2643.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 30.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (1850.79 MXN; tienda declara antes 2643.99)",
+      "score_breakdown": {
+        "discount_points": 5,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 35,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+5 pts (topado): Tienda muestra -30.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "89f9145146278d233f63989c2c704fc2",
+      "product_key": "keychron-mexico:9047688282325",
+      "product_name": "Teclado personalizable inalámbrico con interruptores magnéticos Keychron K4 HE (ISO-ES)",
+      "product_url": "https://keychron.mx/products/keychron-k4-he-wireless-magnetic-switch-custom-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado mecánico inalámbrico",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 34,
+      "current_price": 2787.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 3484.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (2787.99 MXN; tienda declara antes 3484.99)",
+      "score_breakdown": {
+        "discount_points": 4,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 34,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+4 pts (topado): Tienda muestra -20.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "58d1ddd2c109f1bfb6c37a7b2b1ee4ac",
+      "product_key": "keychron-mexico:8257850441941",
+      "product_name": "Teclado mecánico inalámbrico personalizable Keychron K3 Max QMK/VIA (ISO-ES)",
+      "product_url": "https://keychron.mx/products/keychron-k3-max-qmk-via-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclados delgados",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 34,
+      "current_price": 1982.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 2643.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 25.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (1982.99 MXN; tienda declara antes 2643.99)",
+      "score_breakdown": {
+        "discount_points": 4,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 34,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+4 pts (topado): Tienda muestra -25.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "609fcbabf8d8eafcf668f513872e9d56",
+      "product_key": "keychron-mexico:8981697364181",
+      "product_name": "Teclado inalámbrico Keychron K6 HE con interruptores magnéticos (distribución ISO española)",
+      "product_url": "https://keychron.mx/products/keychron-k6-he-wireless-magnetic-switch-keyboardus-layout",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado personalizado",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 34,
+      "current_price": 2691.19,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 3363.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (2691.19 MXN; tienda declara antes 3363.99)",
+      "score_breakdown": {
+        "discount_points": 4,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 34,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+4 pts (topado): Tienda muestra -20.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "ec984701a39aac9f3f0df19b2d2e1491",
+      "product_key": "keychron-mexico:8669731487957",
+      "product_name": "Teclado mecánico inalámbrico personalizable Keychron V6 Max QMK/VIA (ISO-ES)",
+      "product_url": "https://keychron.mx/products/keychron-v6-max-qmk-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclados personalizados",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 34,
+      "current_price": 2307.19,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 2883.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (2307.19 MXN; tienda declara antes 2883.99)",
+      "score_breakdown": {
+        "discount_points": 4,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 34,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+4 pts (topado): Tienda muestra -20.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "dd221b39e6119b6b16dfa475e5b2b540",
+      "product_key": "keychron-mexico:9111700504789",
+      "product_name": "Colecciones de teclados con interruptores magnéticos Keychron Q16 HE 8K con cable",
+      "product_url": "https://keychron.mx/products/keychron-q16-he-8k-magnetic-switch-keyboard-us-ansi-layout",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado personalizado",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 34,
+      "current_price": 4421.59,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 5526.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (4421.59 MXN; tienda declara antes 5526.99)",
+      "score_breakdown": {
+        "discount_points": 4,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 34,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+4 pts (topado): Tienda muestra -20.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "d96ea56252281202d83b40001c870059",
+      "product_key": "keychron-mexico:8257849032917",
+      "product_name": "Set de keycaps artesanales Keychron – Piedra, Papel, Tijeras y Pulgar Arriba",
+      "product_url": "https://keychron.mx/products/finger-guessing-game-artisan-keycap",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "otros",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 34,
+      "current_price": 250.39,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 312.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 20.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Producto incorporado al radar (250.39 MXN; tienda declara antes 312.99)",
+      "score_breakdown": {
+        "discount_points": 4,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 34,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": true,
+        "explanations": [
+          "+4 pts (topado): Tienda muestra -20.00% tachado; acumulando historial propio.",
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "03bf4fcea81e7bcf6dfb6522eb3cd5e2",
+      "product_key": "pimoroni-hardware:15460288627067",
+      "product_name": "Home Assistant Connect AUX-2",
+      "product_url": "https://shop.pimoroni.com/products/home-assistant-connect-aux-2",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "home automation",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 51.5,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 51.50 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "645be2ab6988928a35af442b2aa1ea84",
+      "product_key": "pimoroni-hardware:15466674159995",
+      "product_name": "USB-C to USB-C Cable",
+      "product_url": "https://shop.pimoroni.com/products/usb-c-to-usb-c-cable-1m-black",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "cable",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 3.25,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 3.25 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "0bc4a5505415f5a71a2bec535e50cecd",
+      "product_key": "pimoroni-hardware:15466762273147",
+      "product_name": "Picograb - Battery Powered Vacuum Pick-Up Tool",
+      "product_url": "https://shop.pimoroni.com/products/picograb-battery-powered-vacuum-pick-up-tool",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "tool",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 37.5,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 37.50 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "1c918bd12df04f28f20a1c001cd7a681",
+      "product_key": "pimoroni-hardware:15468914180475",
+      "product_name": "Qw/ST Hub (pack of 2)",
+      "product_url": "https://shop.pimoroni.com/products/qwst-hub",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "breakout",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 4.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 4.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "9621c5a39e45a8efc6c8bde1e1ad7e30",
+      "product_key": "pimoroni-hardware:15468915753339",
+      "product_name": "SP/CE Screen Hub",
+      "product_url": "https://shop.pimoroni.com/products/spce-screen-hub",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "breakout",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 4.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 4.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "4e0e39eeffc5b240be1e08b585ddc4c9",
+      "product_key": "pimoroni-hardware:15468915294587",
+      "product_name": "SP/CE Display",
+      "product_url": "https://shop.pimoroni.com/products/spce-display",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "display",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 15.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 15.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "278a649df6173649d7d090dbc9f9d057",
+      "product_key": "pimoroni-hardware:15468976210299",
+      "product_name": "Mighty FX - Screen and Effects Controller",
+      "product_url": "https://shop.pimoroni.com/products/mighty-fx",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "development board",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 28.75,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 28.75 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "91ec7a9117c2b2f80794d92601162412",
+      "product_key": "pimoroni-hardware:15471110947195",
+      "product_name": "3 x AAA Battery Holder with Switch and JST-PH Connector",
+      "product_url": "https://shop.pimoroni.com/products/3-x-aaa-battery-holder-with-switch-and-jst-ph-connector",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "component",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 1.5,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 1.50 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "b8da5cd1266fb81a74c6163f08ec843a",
+      "product_key": "pimoroni-hardware:15469273055611",
+      "product_name": "4mm RGB LED Strip for Mighty FX",
+      "product_url": "https://shop.pimoroni.com/products/4mm-rgb-led-strip",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "component",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 5.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 5.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "17ab688eee5fc36c3440891852b9e11a",
+      "product_key": "pimoroni-hardware:15475167560059",
+      "product_name": "Blank class 10 microSD card - 128GB",
+      "product_url": "https://shop.pimoroni.com/products/blank-class-10-microsd-card-128gb",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "accessory",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 25.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 25.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "66404010647c291f44a45584d31ae41c",
+      "product_key": "pimoroni-hardware:15475657113979",
+      "product_name": "Blank class 10 microSD card - 8GB",
+      "product_url": "https://shop.pimoroni.com/products/blank-class-10-microsd-card-8gb",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "accessory",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 5.5,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 5.50 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "96356988dcc9d60843c7667bae47b2c6",
+      "product_key": "pimoroni-hardware:15475562611067",
+      "product_name": "Mechanical Key + RGB Module for Yukon (Pack of 3)",
+      "product_url": "https://shop.pimoroni.com/products/mechanical-key-rgb-module-for-yukon",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "yukon",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 10.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 10.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "486a82ae04c12b362d8bedc5ab3d72fa",
+      "product_key": "pimoroni-hardware:15475651707259",
+      "product_name": "Potentiometer + RGB Module for Yukon",
+      "product_url": "https://shop.pimoroni.com/products/potentiometer-rgb-module-for-yukon",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "yukon",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 6.25,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 6.25 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "3295cd3273aecbd4fc4380370fe747ae",
+      "product_key": "pimoroni-hardware:15475653476731",
+      "product_name": "MicroSD Card Module for Yukon",
+      "product_url": "https://shop.pimoroni.com/products/micro-sd-card-module-for-yukon",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "yukon",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 4.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 4.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "dc7385f0633d01e36dd2ca5f31b6a11c",
+      "product_key": "keychron-mexico:9332776272085",
+      "product_name": "Teclado mecánico inalámbrico personalizable Keychron Q1 Ultra 8K (ISO-ES)",
+      "product_url": "https://keychron.mx/products/keychron-q1-ultra-8k-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado personalizado",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 4974.29,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 5526.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 4974.29 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "19bdc487b5b1eba52c3a4afd1d764a80",
+      "product_key": "keychron-mexico:9335231742165",
+      "product_name": "Teclado mecánico inalámbrico personalizable Keychron Q3 Ultra 8K (ISO-ES)",
+      "product_url": "https://keychron.mx/products/keychron-q3-ultra-8k-wireless-custom-mechanical-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado personalizado",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 4974.29,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 5526.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 4974.29 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "bde74e00f3b1242f10b449e70de03600",
+      "product_key": "keychron-mexico:15670328721621",
+      "product_name": "Cable Keychron Thunderbolt™ 5 certificado",
+      "product_url": "https://keychron.mx/products/keychron-thunderbolt-5-certified-cable",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "cables",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 840.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 840.99 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "d64c94117a166bca3dc89a27987df246",
+      "product_key": "keychron-mexico:9351978352853",
+      "product_name": "Teclado Mecánico Personalizado Inalámbrico Keychron Q11 Ultra 8K (Distribución ANSI de EE. UU.)",
+      "product_url": "https://keychron.mx/products/keychron-q11-ultra-8k-wireless-custom-mechanical-keyboard",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado personalizado",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 5190.29,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 5766.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 5190.29 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "5623262172d5406688704642020960f5",
+      "product_key": "keychron-mexico:15690258120917",
+      "product_name": "Reposamuñecas dividido de silicona Keychron",
+      "product_url": "https://keychron.mx/products/keychron-split-silicone-palm-rest",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "z-others",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 240.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 240.99 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "8399f7384a104fa30efa8ac73f056760",
+      "product_key": "keychron-mexico:15706972848341",
+      "product_name": "Mouse inalámbrico ultraligero Keychron G6 HE",
+      "product_url": "https://keychron.mx/products/keychron-g6-he-ultra-light-wireless-mouse",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "mice",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 2162.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 2162.99 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "2476c208d140a22b2d500d44336e7fda",
+      "product_key": "keychron-mexico:15670328492245",
+      "product_name": "Cable en espiral Keychron Premium Aviator 8K",
+      "product_url": "https://keychron.mx/products/keychron-premium-coiled-aviator-cable-8k",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "cables",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 840.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 840.99 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "448b1a88de02f4760036f876690d2758",
+      "product_key": "keychron-mexico:15770794164437",
+      "product_name": "Teclado numérico inalámbrico ultradelgado Keychron B0 Max con perilla",
+      "product_url": "https://keychron.mx/products/keychron-b0-max-ultra-slim-wireless-number-pad-with-knob",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "slim keyboards",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 720.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 720.99 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "1a1e69f7c0503645f9f02d41d8f70b72",
+      "product_key": "keychron-mexico:8710459850965",
+      "product_name": "Teclado inalámbrico personalizado Keychron Q1 HE QMK (distribución ISO española)",
+      "product_url": "https://keychron.mx/products/keychron-q1-he-qmk-wireless-custom-keyboard-iso-layout-collection",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado personalizado",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 30,
+      "current_price": 5766.99,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "MXN",
+      "availability": "in_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 5766.99 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 12,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 30,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+12 pts: Inventario activo (in_stock).",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "6d6218856a0d9c79ae7031e6ef711160",
+      "product_key": "pimoroni-hardware:15183477899643",
+      "product_name": "TinyC6[D] - ESP32-C6 Dev Board with Dual Antenna",
+      "product_url": "https://shop.pimoroni.com/products/tinyc6-esp32-c6",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "development board",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 18,
+      "current_price": 13.5,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "out_of_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 13.50 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 0,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 18,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+0 pts: Producto agotado actualmente.",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "09ffb9a44f1899d24f9bb9359423415e",
+      "product_key": "pimoroni-hardware:15464587624827",
+      "product_name": "UNA Watch",
+      "product_url": "https://shop.pimoroni.com/products/una-hackable-repairable-gps-smartwatch",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "wearable",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 18,
+      "current_price": 149.17,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "out_of_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 149.17 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 0,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 18,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+0 pts: Producto agotado actualmente.",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "ca4726c6a5d8939b5218dfeb3d386951",
+      "product_key": "pimoroni-hardware:15464845345147",
+      "product_name": "Smart 6 Port USB Hub",
+      "product_url": "https://shop.pimoroni.com/products/smart-6-port-usb-hub",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "accessory",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 18,
+      "current_price": 35.0,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "out_of_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 35.00 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 0,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 18,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+0 pts: Producto agotado actualmente.",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "192323c2147e1943aa8823bda85303dd",
+      "product_key": "pimoroni-hardware:15463495074171",
+      "product_name": "Art Matrix - Framed RGB LED Smart Matrix",
+      "product_url": "https://shop.pimoroni.com/products/artmatrix",
+      "store_slug": "pimoroni-hardware",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "category": "kit",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 18,
+      "current_price": 132.5,
+      "verified_previous_price": null,
+      "listed_compare_at_price": null,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 0.0,
+      "currency": "GBP",
+      "availability": "out_of_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 132.50 GBP",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 0,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 18,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+0 pts: Producto agotado actualmente.",
+          "+14 pts: Fiabilidad de fuente (0.95).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    },
+    {
+      "dedup_key": "f565e61ffebd6a43d0cdb91c00366ee0",
+      "product_key": "keychron-mexico:9111700439253",
+      "product_name": "Teclado Keychron Q3 HE 8K con Cable e Interruptores Magnéticos (Distribución US ANSI)",
+      "product_url": "https://keychron.mx/products/keychron-q3-he-8k-magnetic-switch-keyboard-us-ansi-layout",
+      "store_slug": "keychron-mexico",
+      "store_name": "Keychron México",
+      "category": "teclado personalizado",
+      "event_type": "NEW_PRODUCT",
+      "priority": "LOW",
+      "score": 18,
+      "current_price": 4974.29,
+      "verified_previous_price": null,
+      "listed_compare_at_price": 5526.99,
+      "discount_percentage": 0.0,
+      "vendor_claimed_discount_pct": 10.0,
+      "currency": "MXN",
+      "availability": "out_of_stock",
+      "reason_summary": "Nuevo producto registrado en radar a 4974.29 MXN",
+      "score_breakdown": {
+        "discount_points": 0,
+        "history_delta_points": 0,
+        "availability_points": 0,
+        "reliability_points": 14,
+        "urgency_points": 0,
+        "user_relevance_points": 4,
+        "total_score": 18,
+        "priority": "LOW",
+        "is_historical_low": false,
+        "vendor_claim_only": false,
+        "explanations": [
+          "+0 pts: Producto agotado actualmente.",
+          "+14 pts: Fiabilidad de fuente (0.96).",
+          "+4 pts relevancia: Producto en vigilancia activa."
+        ]
+      },
+      "detected_at": "2026-12-30T16:30:48Z"
+    }
+  ],
+  "runs": [
+    {
+      "started_at": "2026-12-30T16:30:48Z",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "status": "SUCCESS",
+      "http_status": 200,
+      "duration_ms": 220,
+      "products_checked": 18,
+      "deals_detected": 18,
+      "error_detail": null
+    },
+    {
+      "started_at": "2026-12-30T16:30:48Z",
+      "store_name": "Keychron México",
+      "status": "SUCCESS",
+      "http_status": 200,
+      "duration_ms": 262,
+      "products_checked": 18,
+      "deals_detected": 18,
+      "error_detail": null
+    }
+  ],
+  "alerts": []
+}
