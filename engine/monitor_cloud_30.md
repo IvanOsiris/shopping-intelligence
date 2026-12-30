@@ -2431,6 +2431,81 @@ def _fetch_single_store(
     }
 
 
+def rehydrate_cached_store_candidates(
+    prev_products: Dict[str, Dict[str, Any]],
+    slug: str,
+    s_cfg: Dict[str, Any],
+) -> List[Dict[str, Any]]:
+    """Restaura tanto productos ganadores como ofertas secundarias multitienda cuando un comercio responde HTTP 304."""
+    out: List[Dict[str, Any]] = []
+    rel = float(s_cfg.get("reliability_score", 0.92))
+    inc_non_mxn = bool(s_cfg.get("include_non_mxn", False))
+    for pkey, old_p in prev_products.items():
+        if old_p.get("store_slug") == slug:
+            cp_copy = dict(old_p)
+            cp_copy["reliability_score"] = rel
+            cp_copy["include_non_mxn"] = inc_non_mxn
+            out.append(cp_copy)
+            continue
+        for off in (old_p.get("offers") or []):
+            if off.get("store_slug") == slug:
+                url_str = str(off.get("product_url") or "")
+                ext_id = hashlib.sha256(f"{slug}:{url_str}:{off.get('sku', '')}".encode("utf-8")).hexdigest()[:14]
+                price_f = float(off.get("price") or old_p.get("current_price") or 0)
+                reg_p = off.get("regular_price")
+                eff_d = round(((float(reg_p) - price_f) / float(reg_p)) * 100.0, 2) if (reg_p and float(reg_p) > price_f) else 0.0
+                sav = round(float(reg_p) - price_f, 2) if (reg_p and float(reg_p) > price_f) else 0.0
+                out.append({
+                    "key": f"{slug}:{ext_id}",
+                    "external_id": ext_id,
+                    "store_slug": slug,
+                    "store_name": s_cfg.get("name", off.get("store_name", slug)),
+                    "seller": off.get("seller") or s_cfg.get("name", slug),
+                    "name": old_p.get("name", ""),
+                    "brand": old_p.get("brand", ""),
+                    "model": off.get("model") or old_p.get("model", ""),
+                    "sku": off.get("sku") or "",
+                    "ean": off.get("ean") or old_p.get("ean", ""),
+                    "category": old_p.get("category", "Hogar"),
+                    "subcategory": old_p.get("subcategory", ""),
+                    "description": old_p.get("description", ""),
+                    "description_verified": bool(old_p.get("description_verified", False)),
+                    "features": list(old_p.get("features") or []),
+                    "audience": old_p.get("audience", ""),
+                    "needs": list(old_p.get("needs") or []),
+                    "reyes": old_p.get("reyes"),
+                    "image_url": old_p.get("image_url", ""),
+                    "gallery": list(old_p.get("gallery") or []),
+                    "current_price": price_f,
+                    "previous_verified_price": price_f,
+                    "listed_compare_at_price": float(reg_p) if reg_p else None,
+                    "verified_discount_pct": 0.0,
+                    "vendor_claimed_discount_pct": eff_d,
+                    "effective_discount_pct": eff_d,
+                    "savings_mxn": sav,
+                    "discount_source": "store_compare_at" if eff_d > 0 else "none",
+                    "shipping_cost": off.get("shipping_cost"),
+                    "shipping_note": off.get("shipping_note", "Envío según CP en tienda"),
+                    "total_price": float(off.get("total_price") or price_f),
+                    "deal_score": int(old_p.get("deal_score") or 60),
+                    "priority": old_p.get("priority", "MEDIUM"),
+                    "currency": old_p.get("currency", "MXN"),
+                    "product_url": url_str,
+                    "availability": off.get("availability", "in_stock"),
+                    "variants_total": 1,
+                    "variants_available": 1,
+                    "coupon_code": None,
+                    "target_price": None,
+                    "budget_note": None,
+                    "last_checked_at": off.get("checked_at") or old_p.get("last_checked_at"),
+                    "history": [{"price": price_f, "availability": "in_stock", "recorded_at": off.get("checked_at") or ""}],
+                    "reliability_score": rel,
+                    "include_non_mxn": inc_non_mxn,
+                })
+                break
+    return out
+
+
 def run_cloud_cycle(
     config_path: Path = DEFAULT_CONFIG_PATH,
     state_path: Path = DEFAULT_STATE_PATH,
@@ -2537,12 +2612,7 @@ def run_cloud_cycle(
         if res["status"] in {"DISABLED", "BACKOFF", "ERROR", "NOT_MODIFIED_304", "AUTH_REQUIRED"}:
             if res.get("run"):
                 runs_list.insert(0, res["run"])
-            for pkey, old_p in prev_products.items():
-                if old_p.get("store_slug") == slug:
-                    cp_copy = dict(old_p)
-                    cp_copy["reliability_score"] = float(s_cfg.get("reliability_score", 0.92))
-                    cp_copy["include_non_mxn"] = bool(s_cfg.get("include_non_mxn", False))
-                    all_candidates.append(cp_copy)
+            all_candidates.extend(rehydrate_cached_store_candidates(prev_products, slug, s_cfg))
             continue
 
         raw_items: List[RawItem] = res["items"]
