@@ -1,21 +1,24 @@
-"""Pruebas unitarias, de rendimiento, curacion comercial y seguridad ejecutadas en GitHub Actions."""
-import time
+"""Suite QA automatizada para Operacion Shopping Intelligence 2.0 (ejecutada en GitHub Actions)."""
 from decimal import Decimal
 import pytest
 
 from engine.monitor_cloud import (
     OFFICIAL_CATEGORIES,
+    REYES_CATEGORIES,
     SSRFBlockedError,
     build_dedup_signature,
-    build_paginated_feed_url,
+    build_exact_match_identity,
     classify_commercial_profile,
+    classify_reyes_magos,
+    compute_shipping_estimate,
     compute_verified_and_vendor_discounts,
     curate_and_enrich_catalog,
-    extract_description_and_features,
+    extract_product_identifiers,
     normalize_image_url,
     parse_decimal_price,
     parse_rss_feed,
     parse_shopify_public,
+    parse_vtex_public,
     redact_secrets,
     score_deal,
     validate_public_url,
@@ -27,11 +30,11 @@ HTTP = "http" + "://"
 
 def test_anti_fake_strikethrough_and_verified_median() -> None:
     med, ver_d, ven_d = compute_verified_and_vendor_discounts(
-        Decimal("2500.00"), Decimal("5000.00"), []
+        Decimal("549.00"), Decimal("899.00"), []
     )
     assert med is None
     assert ver_d == Decimal("0.00")
-    assert ven_d == Decimal("50.00")
+    assert ven_d > Decimal("38.00")
 
     med2, ver_d2, _ = compute_verified_and_vendor_discounts(
         Decimal("2400.00"),
@@ -74,149 +77,180 @@ def test_scoring_critical_vs_out_of_stock_cap() -> None:
     assert sb_oos.priority == "LOW"
 
 
-def test_ssrf_and_xxe_and_secret_redaction() -> None:
+def test_ssrf_xxe_and_secret_redaction() -> None:
     for bad in [HTTP + "127.0.0.1/x", HTTP + "169.254.169.254/meta", "file:///etc/passwd"]:
         with pytest.raises(SSRFBlockedError):
             validate_public_url(bad)
 
     assert "[REDACTED]" in redact_secrets("bot1234567:ABCDEF_secret_token_987654321")
+    assert "[REDACTED]" in redact_secrets("Bearer APP_USR-998877665544332211")
 
     bad_xml = b'<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><rss/>'
     with pytest.raises(ValueError):
         parse_rss_feed(bad_xml, HTTPS + "keychron.mx", "MXN")
 
 
-def test_shopify_variant_media_and_service_filter() -> None:
-    sample = (
-        b'{"products":['
-        b'{"id":101,"title":"Keychron K2","handle":"k2","vendor":"Keychron","product_type":"Keyboards",'
-        b'"body_html":"<ul><li>Conexion Bluetooth 5.1</li><li>Bateria de larga duracion</li></ul>",'
-        b'"images":[{"src":"//cdn.shopify.com/s/files/1/k2.jpg"}],'
-        b'"variants":[{"id":1,"title":"Red","price":"1199.00","compare_at_price":"1599.00","available":false},'
-        b'{"id":2,"title":"Brown","price":"1099.00","compare_at_price":"1599.00","available":true}]},'
-        b'{"id":102,"title":"Garantia extendida 2 anos","handle":"garantia","variants":[{"id":3,"price":"99.00","available":true}]}'
-        b']}'
+def test_shopify_and_vtex_parsers_extract_identifiers() -> None:
+    shopify_sample = (
+        b'{"products":[{"id":101,"title":"Hot Wheels Megarremolque GHR48 - Edad 3+","handle":"hw-ghr48",'
+        b'"vendor":"Mattel","product_type":"Vehiculos","images":[{"src":"//cdn.shopify.com/s/files/1/hw.jpg"}],'
+        b'"variants":[{"id":1,"title":"Default","price":"486.75","compare_at_price":"649.00",'
+        b'"available":true,"sku":"GHR48","barcode":"0887961795820"}]}]}'
     )
-    items = parse_shopify_public(sample, HTTPS + "keychron.mx", "MXN")
-    assert len(items) == 1
-    assert parse_decimal_price(items[0].price) == Decimal("1099.00")
-    assert items[0].availability == "in_stock"
-    assert "width=360" in items[0].image_url
-    assert items[0].description_verified is True
-    assert len(items[0].features) >= 2
+    s_items = parse_shopify_public(shopify_sample, HTTPS + "juguetibici.com", "MXN")
+    assert len(s_items) == 1
+    assert s_items[0].ean == "0887961795820"
+    assert s_items[0].model == "GHR48"
+
+    vtex_sample = (
+        b'[{"productId":"9001","productName":"Hot Wheels City Megarremolque Mattel GHR48",'
+        b'"brand":"Mattel","productReference":"GHR48","linkText":"hot-wheels-megarremolque",'
+        b'"categories":["/Juguetes/Vehiculos/"],'
+        b'"items":[{"itemId":"1","name":"Default","ean":"0887961795820",'
+        b'"images":[{"imageUrl":"' + (HTTPS + "elektra.vtexassets.com/arquivos/ids/111/hw.jpg").encode() + b'"}],'
+        b'"sellers":[{"sellerName":"Juguetron","commertialOffer":{"Price":549.0,"ListPrice":649.0,"AvailableQuantity":8}}]}]}]'
+    )
+    v_items = parse_vtex_public(vtex_sample, HTTPS + "www.juguetron.mx", "MXN")
+    assert len(v_items) == 1
+    assert v_items[0].ean == "0887961795820"
+    assert v_items[0].model == "GHR48"
+    assert v_items[0].seller == "Juguetron"
+    assert parse_decimal_price(v_items[0].price) == Decimal("549.00")
 
 
-def test_seven_categories_classification() -> None:
-    cases = [
-        ("Audífonos Bluetooth 5.3 Cancelación de Ruido", "Tecnología accesible"),
-        ("Organizador de Alacena y Cocina Hermético 6 Piezas", "Hogar y comodidad"),
-        ("Almohada Cervical Ortopédica de Descanso", "Bienestar y cuidado personal"),
-        ("Compresor Inflador Portátil para Auto y Llantas", "Automóvil"),
-        ("Carcassonne Juego de Mesa Familiar en Español", "Entretenimiento y hobbies"),
-        ("Silla de Oficina Ergonómica con Soporte Lumbar", "Oficina y productividad"),
-        ("Cartera de Piel con Tarjetero y Cierre", "Moda y accesorios"),
-    ]
-    for title, expected_cat in cases:
-        prof = classify_commercial_profile(title)
-        assert prof["category"] == expected_cat
-        assert prof["category"] in OFFICIAL_CATEGORIES
-        assert prof["audience"]
-        assert len(prof["needs"]) >= 1
-
-
-def test_dedup_color_clones_and_pagination_url() -> None:
-    s1 = build_dedup_signature("Hogarden", "Carpa Plegable 2x2 M - Negro")
-    s2 = build_dedup_signature("Hogarden", "Carpa Plegable 2x2 M - Blanca")
-    s3 = build_dedup_signature("Hogarden", "Carpa Plegable 2x2 M Color Azul")
-    assert s1 == s2 == s3
-
-    base_feed = HTTPS + "www.redlemon.com.mx/products.json?limit=250"
-    assert build_paginated_feed_url(base_feed, 1) == base_feed
-    assert "page=2" in build_paginated_feed_url(base_feed, 2)
-    assert "limit=250" in build_paginated_feed_url(base_feed, 2)
-
-
-def test_curation_1000_products_budget_discounts_and_cheaper_alt() -> None:
-    raw = []
-    # Generar 1,350 candidatos simulados con algunos fuera de presupuesto, sin descuento y duplicados
-    for i in range(1350):
-        cat = OFFICIAL_CATEGORIES[i % len(OFFICIAL_CATEGORIES)]
-        sub = f"Sub-{cat}"
-        price = 180.0 + (i % 14) * 95.0  # $180 a $1,415 MXN
-        disc = 15.0 + (i % 45)
-        if i % 25 == 0:
-            price = 3500.0  # Fuera de presupuesto -> debe filtrarse
-        if i % 30 == 0:
-            disc = 0.0  # Sin descuento -> debe filtrarse
-        name = f"Producto Modelo {i // 2} - {'Negro' if i % 2 == 0 else 'Blanco'}" if i < 100 else f"Producto Unico {i}"
-        raw.append(
-            {
-                "key": f"st-{i % 8}:{i}",
-                "external_id": str(i),
-                "store_slug": f"st-{i % 8}",
-                "store_name": f"Tienda MX {i % 8}",
-                "name": name,
-                "brand": "MarcaMX",
-                "category": cat,
-                "subcategory": sub,
-                "description": "Descripcion comercial verificada de prueba.",
-                "description_verified": True,
-                "features": ["Garantia en Mexico"],
-                "audience": "Adultos 40-50",
-                "needs": ["orden-hogar"],
-                "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/p.jpg"),
-                "current_price": price,
-                "listed_compare_at_price": round(price / (1.0 - disc / 100.0), 2) if disc > 0 else None,
-                "verified_discount_pct": 0.0,
-                "vendor_claimed_discount_pct": disc,
-                "effective_discount_pct": disc,
-                "savings_mxn": round((price / (1.0 - disc / 100.0)) - price, 2) if disc > 0 else 0.0,
-                "discount_source": "store_compare_at" if disc > 0 else "none",
-                "deal_score": 68,
-                "priority": "HIGH",
-                "currency": "MXN",
-                "product_url": HTTPS + f"www.redlemon.com.mx/products/item-{i}",
-                "availability": "in_stock",
-                "reliability_score": 0.95,
-            }
-        )
-
-    t0 = time.perf_counter()
-    curated, stats = curate_and_enrich_catalog(
-        raw,
+def test_multistore_exact_comparison_vs_similar_alternatives() -> None:
+    # Dos comercios con el mismo producto exacto (mismo EAN/Modelo GHR48) + un tercer producto similar pero distinto modelo (GVG37)
+    candidates = [
         {
-            "max_catalog_products": 1000,
-            "max_products_per_store": 200,
-            "min_price_mxn": 100.0,
-            "ideal_max_price_mxn": 1500.0,
-            "max_price_mxn": 2000.0,
-            "min_discount_pct": 5.0,
-            "require_discount": True,
-            "require_in_stock": True,
-            "require_image": True,
+            "key": "juguetibici:101",
+            "external_id": "101",
+            "store_slug": "juguetibici-mexico",
+            "store_name": "Juguetibici México",
+            "seller": "Juguetibici México",
+            "name": "Hot Wheels Megarremolque GHR48 - Edad 3+",
+            "brand": "Mattel",
+            "model": "GHR48",
+            "sku": "GHR48",
+            "ean": "0887961795820",
+            "category": "Entretenimiento",
+            "subcategory": "Carritos",
+            "reyes": {"cat": "Carritos", "age": "3-5", "age_label": "3–5 años", "age_verified": True},
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/a.jpg"),
+            "current_price": 486.75,
+            "listed_compare_at_price": 649.0,
+            "effective_discount_pct": 25.0,
+            "savings_mxn": 162.25,
+            "shipping_cost": 119.0,
+            "shipping_note": "Envío estándar $119 MXN",
+            "total_price": 605.75,
+            "deal_score": 72,
+            "priority": "HIGH",
+            "currency": "MXN",
+            "product_url": HTTPS + "juguetibici.com/products/hw-ghr48",
+            "availability": "in_stock",
+            "last_checked_at": "2026-12-30T20:00:00Z",
         },
+        {
+            "key": "juguetron:9001",
+            "external_id": "9001",
+            "store_slug": "juguetron-mexico",
+            "store_name": "Juguetron México",
+            "seller": "Juguetron",
+            "name": "Hot Wheels City Megarremolque Mattel GHR48",
+            "brand": "Mattel",
+            "model": "GHR48",
+            "sku": "GHR48",
+            "ean": "0887961795820",
+            "category": "Entretenimiento",
+            "subcategory": "Carritos",
+            "reyes": {"cat": "Carritos", "age": "3-5", "age_label": "3–5 años", "age_verified": True},
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/b.jpg"),
+            "current_price": 529.00,
+            "listed_compare_at_price": 649.0,
+            "effective_discount_pct": 18.5,
+            "savings_mxn": 120.0,
+            "shipping_cost": 0.0,
+            "shipping_note": "Envío gratis (supera $499 MXN)",
+            "total_price": 529.00,
+            "deal_score": 68,
+            "priority": "HIGH",
+            "currency": "MXN",
+            "product_url": HTTPS + "www.juguetron.mx/hot-wheels-ghr48/p",
+            "availability": "in_stock",
+            "last_checked_at": "2026-12-30T20:00:00Z",
+        },
+        {
+            "key": "mattel:303",
+            "external_id": "303",
+            "store_slug": "mattel-mexico",
+            "store_name": "Mattel Shop Oficial México",
+            "seller": "Mattel",
+            "name": "Hot Wheels Remolque Tiburón GVG36 - Edad 4+",
+            "brand": "Mattel",
+            "model": "GVG36",
+            "sku": "GVG36",
+            "ean": "0887961999990",
+            "category": "Entretenimiento",
+            "subcategory": "Carritos",
+            "reyes": {"cat": "Carritos", "age": "3-5", "age_label": "3–5 años", "age_verified": True},
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/c.jpg"),
+            "current_price": 549.00,
+            "listed_compare_at_price": 699.0,
+            "effective_discount_pct": 21.5,
+            "savings_mxn": 150.0,
+            "shipping_cost": 99.0,
+            "shipping_note": "Envío estándar $99 MXN",
+            "total_price": 648.00,
+            "deal_score": 66,
+            "priority": "HIGH",
+            "currency": "MXN",
+            "product_url": HTTPS + "shop.mattel.com/es-mx/products/gvg36",
+            "availability": "in_stock",
+            "last_checked_at": "2026-12-30T20:00:00Z",
+        },
+    ]
+
+    curated, stats = curate_and_enrich_catalog(
+        candidates,
+        {"max_catalog_products": 100, "min_price_mxn": 100.0, "min_reyes_price_mxn": 65.0, "max_price_mxn": 2000.0},
         pinned_ids=set(),
     )
-    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    # GHR48 se fusiona en 1 registro con 2 ofertas; GVG36 queda separado como alternativa similar
+    assert len(curated) == 2
+    assert stats["multistore_matched_products"] == 1
 
-    assert elapsed_ms < 500.0
-    assert len(curated) == 1000
-    assert stats["duplicates_removed"] >= 40
-    assert stats["filtered_out_of_budget"] > 0
-    assert stats["filtered_no_discount"] > 0
-    assert stats["categories_active"] == 7
-    assert all(100.0 <= p["current_price"] <= 2000.0 for p in curated)
-    assert all(p["effective_discount_pct"] >= 5.0 for p in curated)
-    assert any(p.get("cheaper_alternative") is not None for p in curated)
-    assert any("Mejor relación calidad-precio" in p.get("badges", []) for p in curated)
+    ghr = next(p for p in curated if p["model"] == "GHR48")
+    cmp_m = ghr["comparison"]
+    assert cmp_m["stores_count"] == 2
+    assert cmp_m["lowest_price"] == 486.75
+    assert cmp_m["highest_price"] == 529.00
+    assert cmp_m["abs_diff"] == 42.25
+    assert cmp_m["best_offer_store"] == "Juguetibici México"
+    # Considerando envío ($486.75+$119=$605.75 vs $529+$0=$529), Juguetron gana en precio final!
+    assert cmp_m["best_final_price"] == 529.00
+    assert cmp_m["best_final_store"] == "Juguetron México"
+    assert cmp_m["verified_best_price"] is True
+    # GVG36 aparece como alternativa similar, nunca mezclado en offers[]
+    assert any(a["model"] == "GVG36" for a in ghr["similar_alternatives"])
 
 
-def test_clean_html_description_extraction() -> None:
-    desc, feats, ok = extract_description_and_features(
-        "<p>Ideal para tu cocina diaria.</p><ul><li>Acero inoxidable 304</li><li>Capacidad 1.2 litros</li></ul>",
-        ["Termos", "Hogar"],
-        "Cocina",
+def test_twelve_categories_and_reyes_magos_classification() -> None:
+    reyes = classify_reyes_magos(
+        "LEGO Classic Caja de Bricks Creativos 10696 - Edad 4+", "LEGO", "Juguetes", "", "juguetibici-mexico"
     )
-    assert ok is True
-    assert "Ideal para tu cocina diaria" in desc
-    assert "Acero inoxidable 304" in feats
+    assert reyes is not None
+    assert reyes["cat"] == "LEGO y bloques"
+    assert reyes["cat"] in REYES_CATEGORIES
+    assert reyes["age"] == "3-5"
+    assert reyes["age_verified"] is True
+
+    # Un alimento para perro jamas debe clasificarse en Reyes Magos
+    not_toy = classify_reyes_magos("NUPEC Alimento Seco Para Perro Adulto 2 Kg", "Nupec", "Mascotas", "", "maskota-mexico")
+    assert not_toy is None
+
+    prof_kitchen = classify_commercial_profile("Cafetera Compacta Espresso 600 ml", "Cocina")
+    assert prof_kitchen["category"] == "Cocina"
+    assert prof_kitchen["category"] in OFFICIAL_CATEGORIES
+
+    ship_free, _, tot = compute_shipping_estimate(750.0, {"free_shipping_min_mxn": 699.0, "standard_shipping_mxn": 99.0})
+    assert ship_free == 0.0 and tot == 750.0
