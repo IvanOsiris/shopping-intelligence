@@ -9,6 +9,7 @@ from engine.monitor_cloud import (
     REYES_CATEGORIES,
     SSRFBlockedError,
     build_dedup_signature,
+    build_meli_oauth_payloads,
     build_exact_match_identity,
     classify_commercial_profile,
     classify_reyes_magos,
@@ -19,12 +20,14 @@ from engine.monitor_cloud import (
     normalize_ean,
     normalize_image_url,
     parse_decimal_price,
+    parse_mercadolibre_api,
     parse_rss_feed,
     parse_shopify_public,
     parse_vtex_public,
     redact_secrets,
     rehydrate_cached_store_candidates,
     score_deal,
+    send_telegram_test_ping,
     validate_gs1_gtin,
     validate_public_url,
 )
@@ -488,3 +491,46 @@ def test_etag_304_preserves_secondary_multistore_offers() -> None:
     assert restored[0]["store_slug"] == "chedraui-mexico"
     assert restored[0]["current_price"] == 1499.00
     assert restored[0]["ean"] == "673419405539"
+
+
+def test_meli_parser_extracts_gtin_model_shipping_and_hd_gallery() -> None:
+    sample_mlm = (
+        b'{"results":[{"id":"MLM2049581","title":"LEGO Technic Aston Martin Valkyrie 42208","price":949.0,'
+        b'"original_price":1499.0,"currency_id":"MXN","available_quantity":5,'
+        b'"permalink":"' + (HTTPS + "articulo.mercadolibre.com.mx/MLM-2049581").encode() + b'",'
+        b'"thumbnail":"' + (HTTP + "http2.mlstatic.com/D_12345-I.jpg").encode() + b'",'
+        b'"shipping":{"free_shipping":true},"seller":{"nickname":"JUGUETRON_OFICIAL"},'
+        b'"attributes":[{"id":"BRAND","value_name":"LEGO"},{"id":"MODEL","value_name":"42208"},'
+        b'{"id":"GTIN","value_name":"673419405539"}]}]}'
+    )
+    items = parse_mercadolibre_api(sample_mlm, HTTPS + "api.mercadolibre.com", "MXN")
+    assert len(items) == 1
+    it = items[0]
+    assert it.external_id == "MLM2049581"
+    assert it.ean == "673419405539"
+    assert it.model == "42208"
+    assert it.seller == "JUGUETRON_OFICIAL"
+    assert "-O.jpg" in it.image_url and it.image_url.startswith(HTTPS)
+    assert len(it.gallery) == 1 and "-O.jpg" in it.gallery[0]
+    assert any("Envío gratis" in f for f in it.features)
+
+
+def test_meli_oauth_payload_priority_and_tg_refresh_redaction(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert "[REDACTED]" in redact_secrets("refresh_token=TG-67890abcdef1234567890")
+    monkeypatch.setenv("MELI_CLIENT_ID", "11223344")
+    monkeypatch.setenv("MELI_CLIENT_SECRET", "sec_abc_999")
+    monkeypatch.setenv("MELI_REFRESH_TOKEN", "TG-67890abcdef1234567890")
+    payloads = build_meli_oauth_payloads()
+    assert len(payloads) == 2
+    assert b"grant_type=refresh_token" in payloads[0]
+    assert b"grant_type=client_credentials" in payloads[1]
+
+
+def test_telegram_test_ping_graceful_without_secrets() -> None:
+    sent, confs = send_telegram_test_ping(
+        bot_token="",
+        chat_ids=[],
+        catalog_summary={"curated_total": 1100, "multistore_matched_products": 37},
+        top_deal=None,
+    )
+    assert sent == 0 and confs == []
