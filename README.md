@@ -1,19 +1,27 @@
-# Shopping Intelligence 2.0 — Plataforma de Inteligencia Comercial y Comparación Multitienda en México
+# OSIRIS Shopping Intelligence México 3.0
 
-Plataforma estática serverless de vigilancia comercial periódica, comparación multitienda de precios (con cálculo de envío y verificación por `EAN/UPC`, `Modelo` y `Set LEGO`) y apartado especial **`REYES MAGOS 👑 | Encuentra el regalo perfecto`**, publicada en `https://ivanosiris.github.io/shopping-intelligence/`.
+Plataforma de inteligencia comercial, monitoreo automatizado cada 30 minutos y comparación verificable de precios en pesos mexicanos (`MXN`), desarrollada bajo la arquitectura e identidad visual **OSIRIS v3.0**.
 
-## Arquitectura y Módulos
+- **Aplicación Web / PWA en Producción:** `https://ivanosiris.github.io/shopping-intelligence/` (soporte nativo para `?hl=es-ES`, `?tab=reyes`, `?tab=comparador`, `?tab=radar`)
 
-- **`config/stores.json`**: Configuración de parámetros de presupuesto (`$100` a `$2,000 MXN` preferente), matriz de investigación comercial (Niveles 1, 2 y 3) y conectores activos (`vtex_public`, `shopify_public`, `mercadolibre_api`, `amazon_paapi5`, `json_feed`, `rss_feed`).
-- **`engine/monitor_cloud.py`**: Motor Python 3.11+ (stdlib pura, 0 dependencias externas) ejecutado cada 30 minutos por GitHub Actions con validación `robots.txt`, protección anti-SSRF/XXE, extracción de `EAN/SKU/Modelo/Vendedor`, agrupación multitienda exacta vs. alternativas similares y curación de hasta 1,000 productos reales.
-- **`docs/`**: Aplicación web Mobile-First (`index.html`, `css/dashboard-v2.css`, `js/app-v2.js`, `data/state.json`, `robots.txt`, `sitemap.xml`) con renderizado progresivo de 24 tarjetas en el DOM, lazy loading de imágenes optimizadas y SEO técnico (`Schema.org` JSON-LD).
-- **`tests/test_cloud_engine.py`**: Suite automatizada `pytest` ejecutada antes de cada actualización de datos en CI/CD.
+## Capacidades Principales (v3.0.0)
 
-## Cómo mantener y ampliar el catálogo
+1. **Identidad Visual Oficial OSIRIS v3.0 & PWA Instalable:**
+   - Logotipo vectorial dinámico OSIRIS v3.0 en cabecera y pie de página con adaptación cromática automática entre modo oscuro (*Acoustic Obsidian* `#0A0B0E` + `#FF5500`) y modo claro (*Paper* `#F5F2EB` + `#DF4600`), cumpliendo contraste WCAG 2.1 AA.
+   - Aplicación Web Progresiva (`manifest.webmanifest` + `sw.js`) con política **Network-First** estricta para HTML y `data/state.json` (garantizando precios frescos en línea y respaldo transparente sin conexión).
+2. **Motor Multitienda v3.0 (`engine/monitor_cloud.py` + `config/stores.json`):**
+   - **45 conectores comerciales auditados** en México (`VTEX`, `Shopify`, `Amazon PA-API 5.0` con firma AWS SigV4 y `Mercado Libre REST API` OAuth 2.0).
+   - **Validación GS1 Módulo-10** sobre códigos `GTIN / EAN-13 / UPC-A`, extracción de sets LEGO de 5 dígitos (`10000–79999`), guardia anti-fusión de accesorios/refacciones y techo ampliado a **1,100 productos únicos reales en MXN**.
+   - **Pipeline Multimedia Dual (`360px` + `720px`):** Miniaturas ligeras `360px` para carga instantánea en tarjetas móviles y galería de estudio `720px` (`gallery[]`) en el cajón interactivo **Ficha HD**.
+3. **Sección Especial Integrada `REYES MAGOS 👑`:**
+   - Catálogo unificado con hasta **320 juguetes y regalos reales** clasificados en **14 categorías infantiles**, **5 rangos de edad** y **5 escalones de presupuesto** (desde `< $200 MXN`).
+4. **Herramientas Comerciales en Cliente (Zero-Backend):**
+   - **Mi Radar Guardado:** Vigilancia local de favoritos con cálculo de presupuesto acumulado, detección automática de caídas de precio respecto al momento de guardado y exportación en 1 toque para WhatsApp / Telegram.
+   - **Enlaces Profundos Compartibles:** Sincronización limpia de filtros en URL (`history.replaceState`) preservando `?hl=es-ES`.
 
-1. **Agregar un comercio público Shopify o VTEX:** Edita `config/stores.json` añadiendo un objeto en `"stores"` con `"connector_type": "shopify_public"` o `"vtex_public"`, su `"domain"`, `"tier"` y opcionalmente `"free_shipping_min_mxn"` / `"standard_shipping_mxn"` cuando la tarifa de envío sea pública y verificable.
-2. **Activar conectores oficiales Nivel 1 con credenciales (sin exponer llaves en código):**
-   - **Amazon México (PA-API 5.0):** En *Settings -> Secrets and variables -> Actions*, registra `AMAZON_PAAPI_ACCESS_KEY`, `AMAZON_PAAPI_SECRET_KEY` y `AMAZON_PAAPI_PARTNER_TAG` (y pásalos como variables `env:` en `.github/workflows/monitor.yml`).
-   - **Mercado Libre México (OAuth 2.0):** Registra `MELI_ACCESS_TOKEN` o `MELI_CLIENT_ID` y `MELI_CLIENT_SECRET`.
-3. **Activar alertas Telegram:** Registra `TELEGRAM_BOT_TOKEN` y `TELEGRAM_ALLOWED_CHAT_IDS` en *Repository Secrets*.
-4. **Ejecutar pruebas locales:** `PYTHONPATH=. pytest -v` y `node --check docs/js/app-v2.js`.
+## Ejecución Local y Suite QA (14 Pruebas)
+
+```bash
+PYTHONPATH=. pytest -v
+python3 -m engine.monitor_cloud
+```
