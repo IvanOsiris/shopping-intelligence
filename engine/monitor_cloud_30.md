@@ -90,7 +90,7 @@ _LD_JSON_RE = re.compile(
     r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
     re.IGNORECASE | re.DOTALL,
 )
-_SECRET_RE = re.compile(r"(?:bot\d{6,12}:[A-Za-z0-9_-]{20,}|APP_USR-[A-Za-z0-9_-]{12,})", re.IGNORECASE)
+_SECRET_RE = re.compile(r"(?:bot\d{6,12}:[A-Za-z0-9_-]{20,}|APP_USR-[A-Za-z0-9_-]{12,}|TG-[A-Za-z0-9_-]{12,})", re.IGNORECASE)
 _TRACKING_QS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"}
 
 _NON_PRODUCT_RE = re.compile(
@@ -1172,7 +1172,7 @@ def parse_mercadolibre_api(body: bytes, base_url: str, currency_fallback: str) -
                 category=str(r.get("category_id") or "general").lower(),
                 compare_at_price=orig_p,
                 availability="in_stock" if int(r.get("available_quantity") or 1) > 0 else "out_of_stock",
-                image_url=normalize_image_url(thumb, base_url),
+                image_url=normalize_image_url(thumb, base_url, width=360),
                 description=f"Publicación verificada en Mercado Libre México ({pid}).",
                 features=feats,
                 description_verified=True,
@@ -1180,6 +1180,7 @@ def parse_mercadolibre_api(body: bytes, base_url: str, currency_fallback: str) -
                 ean=ean_c,
                 model=model_c,
                 seller=seller_nick,
+                gallery=[normalize_image_url(thumb, base_url, width=720)] if thumb else [],
             )
         )
     return items
@@ -1970,29 +1971,108 @@ def send_telegram_alert(
     return sent, confirmations
 
 
-def _resolve_meli_token() -> str:
-    tok = os.getenv("MELI_ACCESS_TOKEN", "").strip()
-    if tok:
-        return tok
+def send_telegram_test_ping(
+    *,
+    bot_token: str,
+    chat_ids: List[str],
+    catalog_summary: Dict[str, Any],
+    top_deal: Optional[Dict[str, Any]] = None,
+    portal_url: str = "",
+) -> Tuple[int, List[str]]:
+    """Envia un mensaje ejecutivo de verificacion inmediata a Telegram cuando se activa send_test_telegram."""
+    if not bot_token or not chat_ids:
+        return 0, []
+    top_line = ""
+    btn_url = portal_url or (HTTPS_PREFIX + "ivanosiris.github.io/shopping-intelligence/")
+    if top_deal:
+        top_line = (
+            f"\n<b>Oferta #1 actual:</b> {html.escape(str(top_deal.get('product_name', '')))}\n"
+            f"<b>Precio:</b> ${top_deal.get('current_price')} MXN (-{float(top_deal.get('effective_discount_pct') or 0):.0f}%) en {html.escape(str(top_deal.get('store_name', '')))}"
+        )
+    msg_html = (
+        "<b>[OSIRIS SHOPPING INTELLIGENCE 3.1] Bot Conectado</b>\n"
+        f"<b>Catálogo activo:</b> {catalog_summary.get('curated_total', 0)} productos reales en MXN\n"
+        f"<b>Modelos multitienda GS1:</b> {catalog_summary.get('multistore_matched_products', 0)} comparados\n"
+        f"<b>Especial Reyes Magos:</b> {catalog_summary.get('reyes_magos_total', 0)} regalos (14 categorías)\n"
+        f"<b>Descuento promedio:</b> -{catalog_summary.get('avg_discount_pct', 0)}%"
+        f"{top_line}"
+    )
+    sent = 0
+    confirmations: List[str] = []
+    endpoint = HTTPS_PREFIX + f"api.telegram.org/bot{bot_token}/sendMessage"
+    for cid in chat_ids:
+        buttons = [[{"text": "Abrir Shopping Intelligence", "url": btn_url}]]
+        if top_deal and top_deal.get("product_url"):
+            buttons.append([{"text": "Ver Oferta #1 en tienda", "url": str(top_deal["product_url"])}])
+        payload = json.dumps(
+            {
+                "chat_id": cid,
+                "text": msg_html,
+                "parse_mode": "HTML",
+                "reply_markup": {"inline_keyboard": buttons},
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            endpoint, data=payload, headers={"Content-Type": "application/json"}, method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10.0) as resp:
+                res_data = json.loads(resp.read().decode("utf-8"))
+                if resp.status == 200 and res_data.get("ok"):
+                    sent += 1
+                    confirmations.append(f"tg_test:{cid}:msg_{res_data.get('result', {}).get('message_id')}")
+        except Exception as exc:
+            print(redact_secrets(f"[WARN] Fallo ping de prueba Telegram a {cid}: {exc}"))
+    return sent, confirmations
+
+
+def build_meli_oauth_payloads() -> List[bytes]:
+    """Construye payloads OAuth 2.0 en orden de prioridad: refresh_token -> client_credentials."""
     cid = os.getenv("MELI_CLIENT_ID", "").strip()
     csec = os.getenv("MELI_CLIENT_SECRET", "").strip()
-    if not cid or not csec:
-        return ""
-    payload = urlencode(
-        {"grant_type": "client_credentials", "client_id": cid, "client_secret": csec}
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        HTTPS_PREFIX + "api.mercadolibre.com/oauth/token",
-        data=payload,
-        headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10.0) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return str(data.get("access_token") or "").strip()
-    except Exception:
-        return ""
+    rtok = os.getenv("MELI_REFRESH_TOKEN", "").strip()
+    payloads: List[bytes] = []
+    if cid and csec and rtok:
+        payloads.append(
+            urlencode(
+                {
+                    "grant_type": "refresh_token",
+                    "client_id": cid,
+                    "client_secret": csec,
+                    "refresh_token": rtok,
+                }
+            ).encode("utf-8")
+        )
+    if cid and csec:
+        payloads.append(
+            urlencode(
+                {
+                    "grant_type": "client_credentials",
+                    "client_id": cid,
+                    "client_secret": csec,
+                }
+            ).encode("utf-8")
+        )
+    return payloads
+
+
+def _resolve_meli_token() -> str:
+    for payload in build_meli_oauth_payloads():
+        req = urllib.request.Request(
+            HTTPS_PREFIX + "api.mercadolibre.com/oauth/token",
+            data=payload,
+            headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10.0) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                tok = str(data.get("access_token") or "").strip()
+                if tok:
+                    return tok
+        except Exception as exc:
+            print(redact_secrets(f"[WARN] Intento OAuth Mercado Libre no otorgo token: {exc}"))
+    return os.getenv("MELI_ACCESS_TOKEN", "").strip()
 
 
 def _fetch_amazon_paapi5(s_cfg: Dict[str, Any]) -> Tuple[int, List[RawItem], int]:
@@ -2384,6 +2464,27 @@ def _fetch_single_store(
             except Exception:
                 break
 
+    # Consultas tematicas adicionales para Mercado Libre México cuando OAuth esta activo
+    if connector_type == "mercadolibre_api" and extra_hdrs:
+        for mq in (s_cfg.get("meli_queries") or [])[:6]:
+            time.sleep(0.12)
+            mq_enc = quote(str(mq).strip())
+            mq_url = f"{base_url.rstrip('/')}/sites/MLM/search?q={mq_enc}&limit=50"
+            try:
+                m_status, m_body, _, m_ms = http_get_conditional(
+                    mq_url, user_agent=DEFAULT_UA, extra_headers=extra_hdrs
+                )
+                total_latency += m_ms
+                if m_status != 200:
+                    continue
+                m_items = parser_fn(m_body, base_url, currency_fb)
+                for mit in m_items:
+                    if mit.external_id not in seen_ext:
+                        seen_ext.add(mit.external_id)
+                        all_items.append(mit)
+            except Exception:
+                continue
+
     # Consultas tematicas adicionales para VTEX (HTTP 200 o HTTP 206 Partial Content)
     if connector_type == "vtex_public":
         for vq in (s_cfg.get("vtex_queries") or [])[:6]:
@@ -2539,7 +2640,7 @@ def run_cloud_cycle(
     alerts_list: List[Dict[str, Any]] = prev_state.get("alerts", [])
     seen_dedup = {d.get("dedup_key") for d in prev_deals if d.get("dedup_key")}
 
-    if prev_state.get("engine_version") != "3.0.0" or len(prev_products) < 500:
+    if prev_state.get("engine_version") not in {"3.0.0", "3.1.0"} or len(prev_products) < 500:
         force_ignore_etag = True
 
     tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
@@ -2857,6 +2958,32 @@ def run_cloud_cycle(
         reverse=True,
     )
 
+    want_tg_test = os.getenv("SI_SEND_TEST_TELEGRAM", "").lower() in {"1", "true", "yes"}
+    tg_test_sent = 0
+    if want_tg_test:
+        if tg_token and tg_chats:
+            top_d = deals_list[0] if deals_list else None
+            tg_test_sent, test_confs = send_telegram_test_ping(
+                bot_token=tg_token,
+                chat_ids=tg_chats,
+                catalog_summary=catalog_stats,
+                top_deal=top_d,
+            )
+            alerts_dispatched_this_run += tg_test_sent
+            for cf in test_confs:
+                alerts_list.insert(
+                    0,
+                    {
+                        "sent_at": now_iso,
+                        "channel": "telegram_test",
+                        "product_name": "Ping de verificación OSIRIS Shopping Intelligence",
+                        "priority": "HIGH",
+                        "confirmation": cf,
+                    },
+                )
+        else:
+            print("::warning::SI_SEND_TEST_TELEGRAM=true solicitado, pero faltan TELEGRAM_BOT_TOKEN o TELEGRAM_ALLOWED_CHAT_IDS en GitHub Secrets.")
+
     if tg_token and tg_chats:
         for deal_obj in deals_list[:max_alerts]:
             if (
@@ -2880,8 +3007,9 @@ def run_cloud_cycle(
 
     new_state = {
         "generated_at": now_iso,
-        "engine_version": "3.0.0",
+        "engine_version": "3.1.0",
         "telegram_configured": bool(tg_token and tg_chats),
+        "telegram_test_sent": tg_test_sent,
         "catalog_summary": catalog_stats,
         "commercial_research_matrix": research_matrix,
         "stores": stores_state,
