@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ivanosiris.github.io/shopping-intelligence/sitemap.xml
