@@ -23,6 +23,7 @@ from engine.monitor_cloud import (
     parse_shopify_public,
     parse_vtex_public,
     redact_secrets,
+    rehydrate_cached_store_candidates,
     score_deal,
     validate_gs1_gtin,
     validate_public_url,
@@ -432,3 +433,58 @@ def test_stores_config_integrity_and_schema() -> None:
     for st in stores:
         assert st["connector_type"] in allowed_connectors
         assert st.get("domain")
+
+
+def test_etag_304_preserves_secondary_multistore_offers() -> None:
+    prev_products = {
+        "juguetron-mexico:42208": {
+            "key": "juguetron-mexico:42208",
+            "external_id": "42208",
+            "store_slug": "juguetron-mexico",
+            "store_name": "Juguetron México",
+            "name": "LEGO Technic Aston Martin Valkyrie 42208",
+            "brand": "LEGO",
+            "model": "42208",
+            "ean": "673419405539",
+            "category": "Entretenimiento",
+            "subcategory": "LEGO y bloques",
+            "reyes": {"cat": "LEGO y bloques", "age": "9-12", "age_label": "9–12 años", "age_verified": True},
+            "image_url": normalize_image_url("//cdn.shopify.com/s/files/1/v.jpg", "", 360),
+            "gallery": [normalize_image_url("//cdn.shopify.com/s/files/1/v.jpg", "", 720)],
+            "current_price": 899.40,
+            "total_price": 899.40,
+            "currency": "MXN",
+            "availability": "in_stock",
+            "product_url": HTTPS + "www.juguetron.mx/valkyrie/p",
+            "offers": [
+                {
+                    "store_slug": "juguetron-mexico",
+                    "store_name": "Juguetron México",
+                    "price": 899.40,
+                    "total_price": 899.40,
+                    "product_url": HTTPS + "www.juguetron.mx/valkyrie/p",
+                    "ean": "673419405539",
+                    "model": "42208",
+                },
+                {
+                    "store_slug": "chedraui-mexico",
+                    "store_name": "Chedraui México",
+                    "price": 1499.00,
+                    "regular_price": 1499.00,
+                    "shipping_cost": 0.0,
+                    "shipping_note": "Envío gratis",
+                    "total_price": 1499.00,
+                    "product_url": HTTPS + "www.chedraui.com.mx/valkyrie/p",
+                    "ean": "673419405539",
+                    "model": "42208",
+                },
+            ],
+        }
+    }
+    restored = rehydrate_cached_store_candidates(
+        prev_products, "chedraui-mexico", {"name": "Chedraui México", "reliability_score": 0.96}
+    )
+    assert len(restored) == 1
+    assert restored[0]["store_slug"] == "chedraui-mexico"
+    assert restored[0]["current_price"] == 1499.00
+    assert restored[0]["ean"] == "673419405539"
