@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:35:04Z",
+  "generated_at": "2026-12-30T18:01:02Z",
   "telegram_configured": false,
   "stores": {
     "keychron-mexico": {
@@ -14,10 +14,10 @@
       "backoff_until": null,
       "etag": "W/\"sfr:computation:v2:201643a9964f17b125c4547751d373bb35a93869171b427fb69b4b4485d8cf89\"",
       "last_modified": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
-      "last_success_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
+      "last_success_at": "2026-12-30T18:01:02Z",
       "last_status_code": 200,
-      "last_latency_ms": 537,
+      "last_latency_ms": 377,
       "last_error": null
     },
     "pimoroni-hardware": {
@@ -30,12 +30,12 @@
       "health_status": "HEALTHY",
       "consecutive_failures": 0,
       "backoff_until": null,
-      "etag": "W/\"sfr:computation:v2:ffae8bf10192623a28713f45f9b7eb370188d9eab977be2b45620584049ac061\"",
+      "etag": "W/\"sfr:computation:v2:4097a7f6402897ac98e76733d3734d3b1cf25281bbb30d2b5589e600cf8509e7\"",
       "last_modified": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
-      "last_success_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
+      "last_success_at": "2026-12-30T18:01:02Z",
       "last_status_code": 200,
-      "last_latency_ms": 307,
+      "last_latency_ms": 187,
       "last_error": null
     }
   },
@@ -69,7 +69,7 @@
       ],
       "coupon_code": null,
       "target_price": 4500.0,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 2787.99,
@@ -107,7 +107,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 5766.99,
@@ -145,7 +145,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 720.99,
@@ -218,7 +218,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 840.99,
@@ -270,7 +270,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 2162.99,
@@ -315,7 +315,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 240.99,
@@ -353,7 +353,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 250.39,
@@ -391,7 +391,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 5190.29,
@@ -429,7 +429,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 840.99,
@@ -474,7 +474,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 4974.29,
@@ -519,7 +519,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 4421.59,
@@ -571,7 +571,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 2307.19,
@@ -609,7 +609,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 2691.19,
@@ -647,7 +647,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 1982.99,
@@ -692,7 +692,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 1850.79,
@@ -744,7 +744,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 4974.29,
@@ -789,7 +789,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 4974.29,
@@ -827,7 +827,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 2787.99,
@@ -865,7 +865,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 4.0,
@@ -903,7 +903,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 6.25,
@@ -941,7 +941,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 10.0,
@@ -979,7 +979,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 5.5,
@@ -1017,7 +1017,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 25.0,
@@ -1055,7 +1055,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 5.0,
@@ -1093,7 +1093,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 1.5,
@@ -1138,7 +1138,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 28.75,
@@ -1183,7 +1183,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 15.0,
@@ -1221,7 +1221,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 4.0,
@@ -1259,7 +1259,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 4.0,
@@ -1297,7 +1297,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 37.5,
@@ -1349,7 +1349,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 132.5,
@@ -1394,7 +1394,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 35.0,
@@ -1439,7 +1439,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 3.25,
@@ -1477,7 +1477,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 51.5,
@@ -1529,7 +1529,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 149.17,
@@ -1567,7 +1567,7 @@
       ],
       "coupon_code": null,
       "target_price": null,
-      "last_checked_at": "2026-12-30T17:35:04Z",
+      "last_checked_at": "2026-12-30T18:01:02Z",
       "history": [
         {
           "price": 13.5,
@@ -2956,6 +2956,26 @@
     }
   ],
   "runs": [
+    {
+      "started_at": "2026-12-30T18:01:02Z",
+      "store_name": "Pimoroni Maker & IoT Lab",
+      "status": "SUCCESS",
+      "http_status": 200,
+      "duration_ms": 187,
+      "products_checked": 18,
+      "deals_detected": 0,
+      "error_detail": null
+    },
+    {
+      "started_at": "2026-12-30T18:01:02Z",
+      "store_name": "Keychron México",
+      "status": "SUCCESS",
+      "http_status": 200,
+      "duration_ms": 377,
+      "products_checked": 18,
+      "deals_detected": 0,
+      "error_detail": null
+    },
     {
       "started_at": "2026-12-30T17:35:04Z",
       "store_name": "Pimoroni Maker & IoT Lab",
