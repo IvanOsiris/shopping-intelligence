@@ -33,7 +33,11 @@
       "tier": "Nivel 1 (Prioridad Máxima)",
       "status_type": "official_api_credentials",
       "mechanism": "Amazon Product Advertising API 5.0 (PA-API 5.0 / AWS SigV4)",
-      "required_secrets": ["AMAZON_PAAPI_ACCESS_KEY", "AMAZON_PAAPI_SECRET_KEY", "AMAZON_PAAPI_PARTNER_TAG"],
+      "required_secrets": [
+        "AMAZON_PAAPI_ACCESS_KEY",
+        "AMAZON_PAAPI_SECRET_KEY",
+        "AMAZON_PAAPI_PARTNER_TAG"
+      ],
       "notes": "robots.txt y ToS prohíben scraping HTML; conector criptográfico AWS SigV4 activo en motor listo para operar al configurar secretos."
     },
     {
@@ -41,7 +45,11 @@
       "tier": "Nivel 1 (Prioridad Máxima)",
       "status_type": "official_api_credentials",
       "mechanism": "Mercado Libre Developers REST API (OAuth 2.0 / sites/MLM/search)",
-      "required_secrets": ["MELI_ACCESS_TOKEN", "MELI_CLIENT_ID", "MELI_CLIENT_SECRET"],
+      "required_secrets": [
+        "MELI_ACCESS_TOKEN",
+        "MELI_CLIENT_ID",
+        "MELI_CLIENT_SECRET"
+      ],
       "notes": "Endpoints /sites/MLM/search exigen Bearer token OAuth 2.0; conector implementado con intercambio automático client_credentials."
     },
     {
@@ -57,7 +65,10 @@
       "tier": "Nivel 2 (Grandes Cadenas)",
       "status_type": "partner_api_restricted",
       "mechanism": "Walmart Affiliate / Impact Radius API (walmart.io)",
-      "required_secrets": ["WALMART_IO_CONSUMER_ID", "WALMART_IO_PRIVATE_KEY"],
+      "required_secrets": [
+        "WALMART_IO_CONSUMER_ID",
+        "WALMART_IO_PRIVATE_KEY"
+      ],
       "notes": "Protección antibot Akamai/PerimeterX en web pública; integración legítima vía programa oficial Walmart.io."
     },
     {
@@ -65,7 +76,10 @@
       "tier": "Nivel 2 (Grandes Cadenas)",
       "status_type": "partner_feed_restricted",
       "mechanism": "Feeds de afiliados autorizados (Awin / Admitad / Google Merchant Partner)",
-      "required_secrets": ["AFFILIATE_FEED_URL", "AFFILIATE_API_TOKEN"],
+      "required_secrets": [
+        "AFFILIATE_FEED_URL",
+        "AFFILIATE_API_TOKEN"
+      ],
       "notes": "Sin endpoint JSON público abierto; habilitable mediante conector json_feed o rss_feed con feed autorizado."
     },
     {
@@ -89,7 +103,10 @@
       "tier": "Nivel 3 (Especializadas)",
       "status_type": "custom_platform_or_waf",
       "mechanism": "Magento / SAP Hybris / Algolia / Cloudflare WAF con tokens rotativos o feeds B2B",
-      "required_secrets": ["STEREN_B2B_TOKEN", "CYBERPUERTA_FEED_URL"],
+      "required_secrets": [
+        "STEREN_B2B_TOKEN",
+        "CYBERPUERTA_FEED_URL"
+      ],
       "notes": "Se respeta bloqueo WAF/antibot sin evasión; consulta externa directa por modelo disponible desde el Comparador."
     }
   ],
@@ -104,7 +121,11 @@
       "default_category": "Tecnología accesible",
       "currency_fallback": "MXN",
       "reliability_score": 0.98,
-      "required_env": ["MELI_ACCESS_TOKEN", "MELI_CLIENT_ID", "MELI_CLIENT_SECRET"],
+      "required_env": [
+        "MELI_ACCESS_TOKEN",
+        "MELI_CLIENT_ID",
+        "MELI_CLIENT_SECRET"
+      ],
       "respect_robots_txt": false,
       "enabled": true
     },
@@ -118,7 +139,11 @@
       "default_category": "Tecnología accesible",
       "currency_fallback": "MXN",
       "reliability_score": 0.99,
-      "required_env": ["AMAZON_PAAPI_ACCESS_KEY", "AMAZON_PAAPI_SECRET_KEY", "AMAZON_PAAPI_PARTNER_TAG"],
+      "required_env": [
+        "AMAZON_PAAPI_ACCESS_KEY",
+        "AMAZON_PAAPI_SECRET_KEY",
+        "AMAZON_PAAPI_PARTNER_TAG"
+      ],
       "respect_robots_txt": false,
       "enabled": true
     },
@@ -129,7 +154,14 @@
       "connector_type": "vtex_public",
       "domain": "www.elektra.mx",
       "feed_path": "/api/catalog_system/pub/products/search?_from=0&_to=49",
-      "vtex_queries": ["juguetes", "lego", "audifonos", "cocina", "herramientas", "hogar"],
+      "vtex_queries": [
+        "juguetes",
+        "lego",
+        "audifonos",
+        "cocina",
+        "herramientas",
+        "hogar"
+      ],
       "default_category": "Hogar",
       "currency_fallback": "MXN",
       "reliability_score": 0.96,
@@ -143,24 +175,17 @@
       "connector_type": "vtex_public",
       "domain": "www.chedraui.com.mx",
       "feed_path": "/api/catalog_system/pub/products/search?_from=0&_to=49",
-      "vtex_queries": ["juguetes", "lego", "hot wheels", "cocina", "hogar", "mascotas"],
+      "vtex_queries": [
+        "juguetes",
+        "lego",
+        "hot wheels",
+        "cocina",
+        "hogar",
+        "mascotas"
+      ],
       "default_category": "Hogar",
       "currency_fallback": "MXN",
       "reliability_score": 0.96,
-      "respect_robots_txt": true,
-      "enabled": true
-    },
-    {
-      "slug": "delsol-mexico",
-      "name": "Del Sol & Woolworth México",
-      "tier": "Nivel 2",
-      "connector_type": "vtex_public",
-      "domain": "www.delsol.com.mx",
-      "feed_path": "/api/catalog_system/pub/products/search?_from=0&_to=49",
-      "vtex_queries": ["juguetes", "lego", "mattel", "hogar", "cocina", "cuidado personal"],
-      "default_category": "Hogar",
-      "currency_fallback": "MXN",
-      "reliability_score": 0.95,
       "respect_robots_txt": true,
       "enabled": true
     },
@@ -171,7 +196,14 @@
       "connector_type": "vtex_public",
       "domain": "www.juguetron.mx",
       "feed_path": "/api/catalog_system/pub/products/search?_from=0&_to=49",
-      "vtex_queries": ["lego", "hot wheels", "barbie", "juegos de mesa", "educativos", "peluches"],
+      "vtex_queries": [
+        "lego",
+        "hot wheels",
+        "barbie",
+        "juegos de mesa",
+        "educativos",
+        "peluches"
+      ],
       "default_category": "Entretenimiento",
       "free_shipping_min_mxn": 499.0,
       "standard_shipping_mxn": 99.0,
@@ -187,7 +219,14 @@
       "connector_type": "vtex_public",
       "domain": "lego.juguetron.mx",
       "feed_path": "/api/catalog_system/pub/products/search?_from=0&_to=49",
-      "vtex_queries": ["lego", "classic", "creator", "city", "disney", "marvel"],
+      "vtex_queries": [
+        "lego",
+        "classic",
+        "creator",
+        "city",
+        "disney",
+        "marvel"
+      ],
       "default_category": "Entretenimiento",
       "free_shipping_min_mxn": 699.0,
       "standard_shipping_mxn": 99.0,
@@ -203,7 +242,13 @@
       "connector_type": "vtex_public",
       "domain": "www.miniso.com.mx",
       "feed_path": "/api/catalog_system/pub/products/search?_from=0&_to=49",
-      "vtex_queries": ["peluche", "organizador", "audifonos", "bolsa", "cuidado personal"],
+      "vtex_queries": [
+        "peluche",
+        "organizador",
+        "audifonos",
+        "bolsa",
+        "cuidado personal"
+      ],
       "default_category": "Hogar",
       "currency_fallback": "MXN",
       "reliability_score": 0.96,
@@ -217,7 +262,13 @@
       "connector_type": "vtex_public",
       "domain": "www.cloe.com.mx",
       "feed_path": "/api/catalog_system/pub/products/search?_from=0&_to=49",
-      "vtex_queries": ["cartera", "bolsa", "reloj", "lentes", "mochila"],
+      "vtex_queries": [
+        "cartera",
+        "bolsa",
+        "reloj",
+        "lentes",
+        "mochila"
+      ],
       "default_category": "Accesorios personales",
       "free_shipping_min_mxn": 1499.0,
       "standard_shipping_mxn": 120.0,
