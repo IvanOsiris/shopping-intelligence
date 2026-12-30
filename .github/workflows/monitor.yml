@@ -1,0 +1,70 @@
+name: Shopping Intelligence Cloud Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Ignorar cache ETag y forzar lectura completa'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+  push:
+    branches:
+      - main
+    paths:
+      - 'config/stores.json'
+      - 'engine/**'
+      - 'docs/index.html'
+      - 'docs/css/**'
+      - 'docs/js/**'
+      - '.github/workflows/monitor.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: shopping-intelligence-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run automated QA tests
+        run: |
+          pip install --quiet pytest
+          PYTHONPATH=. pytest -q
+
+      - name: Run Shopping Intelligence Engine
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALLOWED_CHAT_IDS: ${{ secrets.TELEGRAM_ALLOWED_CHAT_IDS }}
+          SI_FORCE_REFRESH: ${{ inputs.force_refresh || 'false' }}
+        run: |
+          python3 -m engine.monitor_cloud
+
+      - name: Commit updated price history snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update commercial intelligence snapshot"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
