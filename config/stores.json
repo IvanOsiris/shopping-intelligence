@@ -46,11 +46,12 @@
       "status_type": "official_api_credentials",
       "mechanism": "Mercado Libre Developers REST API (OAuth 2.0 / sites/MLM/search)",
       "required_secrets": [
-        "MELI_ACCESS_TOKEN",
         "MELI_CLIENT_ID",
-        "MELI_CLIENT_SECRET"
+        "MELI_CLIENT_SECRET",
+        "MELI_REFRESH_TOKEN",
+        "MELI_ACCESS_TOKEN"
       ],
-      "notes": "Endpoints /sites/MLM/search exigen Bearer token OAuth 2.0; conector implementado con intercambio automático client_credentials."
+      "notes": "Soporta intercambio automático OAuth 2.0 por refresh_token (recomendado, renovación continua cada 30 min), client_credentials o MELI_ACCESS_TOKEN directo."
     },
     {
       "name": "Elektra / Chedraui / Del Sol & Woolworth",
@@ -122,12 +123,21 @@
       "currency_fallback": "MXN",
       "reliability_score": 0.98,
       "required_env": [
-        "MELI_ACCESS_TOKEN",
         "MELI_CLIENT_ID",
-        "MELI_CLIENT_SECRET"
+        "MELI_CLIENT_SECRET",
+        "MELI_REFRESH_TOKEN",
+        "MELI_ACCESS_TOKEN"
       ],
       "respect_robots_txt": false,
-      "enabled": true
+      "enabled": true,
+      "meli_queries": [
+        "lego juguetes",
+        "audifonos bluetooth",
+        "cafetera hogar",
+        "herramientas truper bosch",
+        "accesorios auto compresor",
+        "smartwatch reloj"
+      ]
     },
     {
       "slug": "amazon-mexico",
