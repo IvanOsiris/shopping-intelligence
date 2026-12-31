@@ -464,17 +464,18 @@
         </div>
 
         <div class="guide-subbox mt">
-          <h3>Automatización Móvil y Alertas Telegram (Zero-Backend)</h3>
+          <h3>Activación Guiada: Bot de Alertas Telegram y Mercado Libre México OAuth 2.0</h3>
           <ol class="steps-list">
-            <li><strong>Alertas Telegram:</strong> Crea tu bot con <code>@BotFather</code> y obtén tu ID con <code>@userinfobot</code>; regístralos como <code>TELEGRAM_BOT_TOKEN</code> y <code>TELEGRAM_ALLOWED_CHAT_IDS</code> en Secretos de GitHub.</li>
-            <li><strong>Activar Amazon PA-API 5.0 o Mercado Libre OAuth:</strong> Agrega <code>AMAZON_PAAPI_ACCESS_KEY</code>, <code>AMAZON_PAAPI_SECRET_KEY</code>, <code>AMAZON_PAAPI_PARTNER_TAG</code> o <code>MELI_CLIENT_ID</code> / <code>MELI_CLIENT_SECRET</code> en el mismo panel cifrado; jamás publiques llaves en código cliente.</li>
+            <li><strong>Paso 1 — Crear Bot y Chat ID en Telegram (2 min):</strong> Abre Telegram, escribe <code>/newbot</code> a <code>@BotFather</code> para copiar tu token y envíale un mensaje inicial (<em>/start</em>) a tu nuevo bot. Luego escribe a <code>@userinfobot</code> para obtener tu número de ID y guarda ambos en Secretos de GitHub como <code>TELEGRAM_BOT_TOKEN</code> y <code>TELEGRAM_ALLOWED_CHAT_IDS</code>.</li>
+            <li><strong>Paso 2 — Conectar Mercado Libre México OAuth 2.0:</strong> En Mercado Libre Developers (México <code>MLM</code>), crea una aplicación con alcance <em>read + offline_access</em> y registra en Secretos de GitHub <code>MELI_CLIENT_ID</code>, <code>MELI_CLIENT_SECRET</code> y opcionalmente <code>MELI_REFRESH_TOKEN</code> (renovación continua automática cada 30 min) o <code>MELI_ACCESS_TOKEN</code>.</li>
+            <li><strong>Paso 3 — Prueba Instantánea en 1 Clic:</strong> Pulsa <strong>Actualizar Precios</strong> arriba, abre <em>Run workflow</em>, selecciona <code>send_test_telegram: true</code> y recibirás de inmediato en tu celular la tarjeta ejecutiva de confirmación con la Oferta #1 del día.</li>
           </ol>
           <div class="action-row mt">
             <a id="secretsSetupLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Configurar Secretos en GitHub
+              1. Abrir Baúl de Secretos en GitHub
             </a>
             <a id="editStoresLink2" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              Editar stores.json desde el celular
+              2. Editar stores.json desde el celular
             </a>
           </div>
         </div>
